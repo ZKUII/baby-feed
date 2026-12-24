@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { Box, Icon, Label } from '@platform/ui'
 import type { IconName } from './controls'
-import { breastMilkCount } from '../daily-metrics'
 import type { Overview } from '../dashboard'
 import { formatDurationChinese } from '../time'
 
@@ -28,9 +27,10 @@ export function DailyOverview({ summary }: { summary: Overview | null }) {
   return (
     <>
       <Box className="bf-grid">
-        <MetricCard tone="breast" icon="Droplets" title="母乳" note="今日" value={breastMilkCount(summary)} unit="次">
-          <Label className="bf-muted">亲喂 {summary.breastFeedingCount}次 · {summary.totalBreastDuration}分钟</Label>
-          {summary.breastBottleCount > 0 && <Label className="bf-muted bf-bottle-detail">瓶喂 {summary.breastBottleCount}次 · {summary.totalBreastMilkAmount}ml</Label>}
+        <MetricCard tone="temperature" icon="Thermometer" title="体温" note="今日"
+          value={summary.temperature != null ? summary.temperature : '—'}
+          unit={summary.temperature != null ? '°C' : undefined}>
+          <Label className="bf-muted">{summary.temperature != null ? '最近一次测量' : '今日未测'}</Label>
         </MetricCard>
         <MetricCard tone="formula" icon="Milk" title="奶粉" note="总量" value={summary.totalFormulaAmount} unit="ml">
           <Label className="bf-muted">共喂 {summary.formulaCount}次</Label>
@@ -54,7 +54,6 @@ export function DailyOverview({ summary }: { summary: Overview | null }) {
         <Label className={summary.adGiven ? 'bf-tag bf-done' : 'bf-tag'}>AD {summary.adGiven ? '已补' : '未补'}</Label>
         <Label className={summary.vitaminDGiven ? 'bf-tag bf-done' : 'bf-tag'}>维D {summary.vitaminDGiven ? '已补' : '未补'}</Label>
         {summary.solidFoodCount > 0 && <Box className="bf-tag bf-food"><Icon name="Utensils" size={12} />辅食 {summary.solidFoodCount}次</Box>}
-        {!!summary.temperature && <Box className="bf-tag bf-temp"><Icon name="Thermometer" size={12} />体温 {summary.temperature}°C</Box>}
         {!!summary.weight && <Box className="bf-tag bf-done"><Icon name="Scale" size={12} />体重 {summary.weight}kg</Box>}
         {!!summary.height && <Box className="bf-tag bf-height"><Icon name="Ruler" size={12} />身高 {summary.height}cm</Box>}
       </Box>

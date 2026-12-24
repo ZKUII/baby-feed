@@ -142,6 +142,7 @@
 .bf-metric .bf-muted { font-size: .6875rem; color: var(--label-muted); }
 .bf-metric-heading .bf-muted { color: var(--label-hint); }
 .bf-breast { --metric-color: var(--milk-pink); --metric-icon: var(--milk-icon); }
+.bf-temperature { --metric-color: var(--temperature-ink); --metric-icon: var(--temperature-ink); }
 .bf-formula { --metric-color: var(--formula-sage); --metric-icon: var(--formula-icon); }
 .bf-sleep { --metric-color: var(--sleep-plum); --metric-icon: var(--sleep-icon); }
 .bf-diaper { --metric-color: var(--diaper-amber); --metric-icon: var(--diaper-icon); }

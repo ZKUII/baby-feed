@@ -352,7 +352,7 @@ export default function MemoSection({ memoRecords: initialMemos, babyId }: Props
     <>
       {feedback ? (
         <div
-          className={`fixed inset-x-3 top-4 z-[100] mx-auto flex max-w-md items-center gap-2.5 rounded-element px-4 py-3 text-sm font-semibold shadow-elevated ${
+          className={`fixed inset-x-3 top-[calc(1rem+env(safe-area-inset-top,0px))] z-[100] mx-auto flex max-w-md items-center gap-2.5 rounded-element px-4 py-3 text-sm font-semibold shadow-elevated ${
             feedback.tone === 'success'
               ? 'bg-slate-950 text-white'
               : 'border border-red-200 bg-red-50 text-red-700'

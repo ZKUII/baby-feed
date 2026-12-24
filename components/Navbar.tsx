@@ -82,7 +82,7 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="hidden md:block sticky top-0 z-50 border-b border-orange-100/90 bg-[color:var(--surface-glass)] backdrop-blur-md shadow-card">
+      <nav className="hidden md:block sticky top-[env(safe-area-inset-top,0px)] z-50 border-b border-orange-100/90 bg-[color:var(--surface-glass)] backdrop-blur-md shadow-card">
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex justify-between h-14">
             <div className="flex items-center">

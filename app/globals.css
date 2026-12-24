@@ -18,6 +18,9 @@ html {
 }
 
 body {
+  /* iOS/iPadOS standalone PWA (apple-mobile-web-app-status-bar-style=black-translucent)
+     renders content under the status bar/notch; keep every page clear of it. */
+  padding-top: env(safe-area-inset-top, 0px);
   min-height: 100vh;
   min-height: 100dvh;
   color: var(--foreground);

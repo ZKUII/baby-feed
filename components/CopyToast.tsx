@@ -43,7 +43,7 @@ export function CopyToastProvider({ children }: { children: ReactNode }) {
     <CopyToastContext.Provider value={{ showCopyToast, copyToClipboard }}>
       {children}
       {/* Toast container — fixed at top center */}
-      <div className="fixed top-4 left-1/2 -translate-x-1/2 z-[9999] flex flex-col items-center gap-2 pointer-events-none">
+      <div className="fixed top-[calc(1rem+env(safe-area-inset-top,0px))] left-1/2 -translate-x-1/2 z-[9999] flex flex-col items-center gap-2 pointer-events-none">
         {toasts.map(toast => (
           <div
             key={toast.id}
