@@ -8,6 +8,7 @@ import "@/lib/ui/theme.css";
 import "@/lib/ui/shared.css";
 import { Providers } from "@/components/Providers";
 import { auth } from '@/lib/auth'
+import { buildThemeInitScript } from '@/lib/theme'
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -73,6 +74,7 @@ export default async function RootLayout({
     <html lang="zh-CN" data-scroll-behavior="smooth">
       <head>
         <meta name="color-scheme" content="light dark" />
+        <script dangerouslySetInnerHTML={{ __html: buildThemeInitScript() }} />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}

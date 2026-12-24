@@ -27,13 +27,13 @@ export function DailyOverview({ summary }: { summary: Overview | null }) {
   return (
     <>
       <Box className="bf-grid">
+        <MetricCard tone="formula" icon="Milk" title="奶粉" note="总量" value={summary.totalFormulaAmount} unit="ml">
+          <Label className="bf-muted">共喂 {summary.formulaCount}次</Label>
+        </MetricCard>
         <MetricCard tone="temperature" icon="Thermometer" title="体温" note="今日"
           value={summary.temperature != null ? summary.temperature : '—'}
           unit={summary.temperature != null ? '°C' : undefined}>
           <Label className="bf-muted">{summary.temperature != null ? '最近一次测量' : '今日未测'}</Label>
-        </MetricCard>
-        <MetricCard tone="formula" icon="Milk" title="奶粉" note="总量" value={summary.totalFormulaAmount} unit="ml">
-          <Label className="bf-muted">共喂 {summary.formulaCount}次</Label>
         </MetricCard>
         <MetricCard tone="sleep" icon="Moon" title="睡眠" note={ongoing ? '睡中' : '昨夜+今日'}
           value={formatDurationChinese(sleep?.totalMinutes ?? 0, true)}>

@@ -47,7 +47,7 @@ test('dashboard hero and navbar surfaces use theme-aware tokens', () => {
   const navbar = readFileSync(new URL('../components/Navbar.tsx', import.meta.url), 'utf8')
 
   assert.match(globals, /--surface:\s*#ffffff/)
-  assert.match(globals, /@media \(prefers-color-scheme: dark\)[\s\S]*--surface:\s*#241d18/)
+  assert.match(globals, /:root\[data-theme="dark"\][\s\S]*--surface:\s*#241d18/)
   assert.match(dashboard, /dashboard-hero/)
   assert.doesNotMatch(dashboard, /from-\[#/)
   assert.match(navbar, /bg-\[color:var\(--surface-glass\)\]/)

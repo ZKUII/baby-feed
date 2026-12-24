@@ -6,6 +6,22 @@ import devConfig from './dev'
 import prodConfig from './prod'
 
 loadEnv({ path: path.resolve(__dirname, '../.env.local') })
+
+/**
+ * Web 端通过 html[data-theme] 手动/跟随系统切换主题；小程序没有对应的头部脚本，
+ * 将暗色 token 块还原成系统深色媒体查询，并保留页面级选择器。
+ */
+function transformThemeCss(source: string) {
+  const withoutSchemeOverrides = source.replace(
+    /:root\[data-theme="(?:light|dark)"\]\s*\{\s*color-scheme:\s*\w+;\s*\}\n?/g,
+    '',
+  )
+  const withDarkMedia = withoutSchemeOverrides.replace(
+    /:root\[data-theme="dark"\]\s*\{([\s\S]*?)\n\}/,
+    (_, body: string) => `@media (prefers-color-scheme: dark) {\n  page {${body}\n  }\n}`,
+  )
+  return withDarkMedia.replace(/:root/g, 'page')
+}
 if (process.env.WX_APPID?.trim()) process.env.TARO_APP_ID = process.env.WX_APPID.trim()
 
 export default defineConfig<'vite'>((merge, { mode }) => {
@@ -21,7 +37,7 @@ export default defineConfig<'vite'>((merge, { mode }) => {
       return { resolve: { dedupe: ['react'] } }
     },
     transform(source, id) {
-      if (id.endsWith('/lib/ui/theme.css')) return source.replace(/:root/g, 'page')
+      if (id.endsWith('/lib/ui/theme.css')) return transformThemeCss(source)
       if (id.endsWith('/lib/ui/shared.css')) {
         return source.replace(/(\d*\.?\d+)rem\b/g, (_, value) => `${Number(value) * 32}px`)
       }

@@ -5,6 +5,7 @@ import { SessionProvider } from 'next-auth/react'
 import Navbar from './Navbar'
 import { CopyToastProvider } from './CopyToast'
 import { RecordComposerProvider } from './RecordComposerProvider'
+import ThemeSync from './ThemeSync'
 
 export function Providers({
   children,
@@ -15,6 +16,7 @@ export function Providers({
 }) {
   return (
     <SessionProvider session={session}>
+      <ThemeSync />
       <CopyToastProvider>
         <RecordComposerProvider>
           <Navbar />

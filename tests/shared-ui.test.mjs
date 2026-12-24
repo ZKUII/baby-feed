@@ -31,7 +31,7 @@ test('dashboard keeps status in the baby card, category icons and compact record
   })
   const [hero, rest] = html.split('<div class="bf-grid">')
   assert.match(hero, /dashboard-hero.*baby-avatar.*bf-sleeping.*醒了.*bf-last-milk/s)
-  assert.match(rest, /bf-temperature.*lucide-thermometer.*bf-formula.*lucide-milk.*bf-sleep.*lucide-moon.*bf-diaper.*lucide-baby/s)
+  assert.match(rest, /bf-formula.*lucide-milk.*bf-temperature.*lucide-thermometer.*bf-sleep.*lucide-moon.*bf-diaper.*lucide-baby/s)
   assert.doesNotMatch(rest, /bf-breast|lucide-droplets|亲喂|瓶喂/)
   assert.doesNotMatch(rest, /瓶喂 0次/)
   assert.match(rest, /bf-nutrition.*bf-count.*bf-record-time.*bf-record-icon/s)

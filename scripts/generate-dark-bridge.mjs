@@ -261,14 +261,16 @@ for (const token of tokens) {
   else skipped.push(token.raw + '  (' + token.util + ')')
 }
 
-const finalRules = rules.map((r) =>
-  r.selector.includes('divide-')
-    ? { selector: r.selector + ' > :not([hidden]) ~ :not([hidden])', body: r.body }
-    : r
-)
+const finalRules = rules.map((r) => {
+  const selector = r.selector.includes('divide-')
+    ? r.selector + ' > :not([hidden]) ~ :not([hidden])'
+    : r.selector
+  // 手动主题切换：暗色由 html[data-theme='dark'] 驱动（跟随系统时也由头部脚本提前解析为该属性）
+  return { selector: ':root[data-theme="dark"] ' + selector, body: r.body }
+})
 
 const cssBody = finalRules.map((r) => r.selector + ' { ' + r.body + ' }').join('\n')
-const css = '@media (prefers-color-scheme: dark) {\n' + cssBody + '\n}'
+const css = cssBody
 
 if (DRY) {
   console.log('tokens: ' + tokens.length + ', rules: ' + finalRules.length + ', skipped: ' + skipped.length)

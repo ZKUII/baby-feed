@@ -28,6 +28,9 @@ import {
   Rss,
   Bell,
   LayoutGrid,
+  Sun,
+  Moon,
+  Monitor,
 } from 'lucide-react'
 import AdaptiveDialog from '@/components/AdaptiveDialog'
 import AccountDangerZone from '@/components/AccountDangerZone'
@@ -36,6 +39,8 @@ import SystemVersion from '@/components/SystemVersion'
 import { clearPrivateClientState } from '@/lib/client-cache'
 import { currentBaby } from '@/lib/family'
 import { webFamily } from '@/lib/web-family-client'
+import { useThemePreference } from '@/lib/theme-client'
+import { nextThemePreference, type ThemePreference } from '@/lib/theme'
 
 interface BabyInfo {
   id: string
@@ -58,6 +63,12 @@ interface Props {
 
 type ModalType = 'addBaby' | 'editBaby' | 'editName' | 'changePassword' | null
 
+const themeMeta: Record<ThemePreference, { label: string; icon: typeof Sun }> = {
+  light: { label: '浅色', icon: Sun },
+  dark: { label: '暗色', icon: Moon },
+  system: { label: '跟随系统', icon: Monitor },
+}
+
 export default function SettingsComponent({ userName, userEmail, currentVersion, initialBabies = [], activeBabyId: initialActiveBabyId }: Props) {
   const router = useRouter()
   const [babies, setBabies] = useState<BabyInfo[]>(initialBabies)
@@ -71,6 +82,8 @@ export default function SettingsComponent({ userName, userEmail, currentVersion,
     currentBaby(initialBabies, initialActiveBabyId, 'first')?.id ?? null
   )
   const { copyToClipboard } = useCopyToast()
+  const [themePreference, setThemePreference] = useThemePreference()
+  const ActiveThemeIcon = themeMeta[themePreference].icon
   
   // 宝宝表单
   const [babySaving, setBabySaving] = useState(false)
@@ -309,7 +322,18 @@ export default function SettingsComponent({ userName, userEmail, currentVersion,
     <div className="max-w-4xl mx-auto space-y-4 px-3 pb-[calc(6rem+env(safe-area-inset-bottom,0px))] pt-4 sm:space-y-5 sm:px-4 md:pb-4">
       {/* 用户信息卡片 */}
       <div className="bg-white rounded-card p-5 shadow-card border border-orange-50 sm:p-6 lg:p-7">
-        <h2 className="text-lg font-bold text-foreground mb-4">账户信息</h2>
+        <div className="mb-4 flex items-center justify-between gap-2">
+          <h2 className="text-lg font-bold text-foreground">账户信息</h2>
+          <button
+            type="button"
+            onClick={() => setThemePreference(nextThemePreference(themePreference))}
+            title={`外观主题：${themeMeta[themePreference].label}（点击切换）`}
+            aria-label={`外观主题：${themeMeta[themePreference].label}，点击切换`}
+            className="mobile-touch-target inline-flex shrink-0 items-center justify-center rounded-button bg-surface-muted p-2.5 text-foreground-muted transition hover:bg-surface-sunken focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+          >
+            <ActiveThemeIcon size={18} />
+          </button>
+        </div>
         <div className="flex items-center space-x-4 mb-4">
           <div className="w-14 h-14 bg-gradient-to-br from-brand-400 to-brand-600 rounded-full flex items-center justify-center text-white text-xl font-bold">
             {displayName?.charAt(0)?.toUpperCase() || '?'}
