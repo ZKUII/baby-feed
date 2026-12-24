@@ -3,13 +3,13 @@
 import { CalendarCheck, FilePenLine, SmilePlus, Syringe, UtensilsCrossed, SlidersHorizontal, RotateCcw,
   Play, Pause, Timer, PenLine, ChevronDown, MessageSquarePlus,
   Baby, Droplets, Milk, Moon, Pill, Scale, Thermometer, Ruler, Utensils, Clock,
-  ClipboardList, Mars, Venus, Trash2, Copy, UserPlus, Pencil, Link2, Check } from 'lucide-react'
+  ClipboardList, Mars, Venus, Trash2, Copy, UserPlus, Pencil, Link2, Check, CircleAlert } from 'lucide-react'
 import type { ActionProps, BlockProps, FieldProps, SelectProps, IconProps, DateTimeProps } from '@/lib/ui/controls'
 
 export const icons = { CalendarCheck, FilePenLine, SmilePlus, Syringe, UtensilsCrossed, SlidersHorizontal, RotateCcw,
   Play, Pause, Timer, PenLine, ChevronDown, MessageSquarePlus,
   Baby, Diaper: Baby, Droplets, Milk, Moon, Pill, Scale, Thermometer, Ruler, Utensils, Clock,
-  ClipboardList, Mars, Venus, Trash2, Copy, UserPlus, Pencil, Link2, Check }
+  ClipboardList, Mars, Venus, Trash2, Copy, UserPlus, Pencil, Link2, Check, CircleAlert }
 
 export function Icon({ name, size, className, tone }: IconProps) {
   const Graphic = icons[name]

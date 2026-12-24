@@ -91,6 +91,25 @@
 }
 .bf-profile .bf-heading { font-size: 1.125rem; font-weight: 700; line-height: 1.75rem; }
 .bf-profile .bf-muted, .bf-record .bf-muted, .bf-empty .bf-muted { margin-top: .125rem; font-size: .75rem; line-height: 1rem; color: var(--label-muted); }
+.bf-row.bf-date-actions { flex: none; gap: .125rem; }
+.bf-refresh.bf-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--label-hint);
+  cursor: pointer;
+}
+.bf-refresh.bf-button:hover { background: var(--surface-muted); color: var(--brand-icon); }
+.bf-refresh.bf-button[disabled] { opacity: 1; cursor: default; }
+.bf-refresh-spin { animation: bf-refresh-spin .75s linear infinite; transform-origin: center; }
+@keyframes bf-refresh-spin { to { transform: rotate(-360deg); } }
 .bf-date, .bf-count {
   flex: none;
   border-radius: 999px;

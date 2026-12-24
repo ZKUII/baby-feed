@@ -109,7 +109,13 @@ export default function Dashboard({ initialBabies, initialDay, initialQuickRecor
     <div className="max-w-4xl mx-auto px-3 sm:px-4 py-3.5 space-y-3.5">
       {error && <div role="alert" className="bf-error">{error}</div>}
       <DayPanel key={selected.id + ':' + revision} babyId={selected.id} initial={preloaded} request={requestJson}
-        header={<BabyHeader babies={babies} current={selected} choose={choose} />}
+        header={controls => (
+          <BabyHeader babies={babies} current={selected} choose={choose} refresh={{
+            refreshing: controls.refreshing,
+            feedback: controls.feedback,
+            onRefresh: controls.refresh,
+          }} />
+        )}
         recordsLink={<Link className="text-xs font-semibold text-brand-600 hover:text-brand-500 flex items-center" href={`/timeline?babyId=${selected.id}`}>时间轴 <ChevronRight size={15} /></Link>}
         memoLink={<Link className="text-[11px] font-medium text-brand-600 hover:text-brand-500 transition" href="/stats?tab=memos">查看全部</Link>}
         recordIcon={type => getRecordIcon(type)}

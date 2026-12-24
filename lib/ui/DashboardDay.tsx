@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Action, Box, Feedback, Icon, Label } from '@platform/ui'
 import { getBeijingTodayStr, getBeijingTimeStr } from '../beijing-date'
 import { fetchDashboard, type DashboardDay } from '../dashboard'
@@ -7,12 +7,18 @@ import type { ActiveOngoingSleep } from '../sleep-trend'
 import { formatDurationChinese } from '../time'
 import { DailyOverview } from './DailyOverview'
 
+export type DayRefreshControls = {
+  refreshing: boolean
+  feedback: 'success' | 'error' | null
+  refresh: () => void
+}
+
 interface Props {
   babyId: string
   request: RequestJson
   initial?: DashboardDay | null
   children?: ReactNode | ((day: DashboardDay) => ReactNode)
-  header?: ReactNode
+  header?: ReactNode | ((controls: DayRefreshControls) => ReactNode)
   onWake?: (sleep: ActiveOngoingSleep) => void
   recordsLink?: ReactNode
   memoLink?: ReactNode
@@ -92,7 +98,15 @@ export function DayPanel({ babyId, request, initial, header, children, onWake, r
   const [data, setData] = useState(initial)
   const [error, setError] = useState('')
   const [revision, setRevision] = useState(0)
+  const [refreshing, setRefreshing] = useState(false)
+  const [refreshFeedback, setRefreshFeedback] = useState<'success' | 'error' | null>(null)
+  const refreshSeq = useRef(0)
+  const feedbackTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const day = data?.babyId === babyId && data.summary.date === date ? data : null
+  useEffect(() => () => {
+    refreshSeq.current += 1
+    if (feedbackTimer.current) clearTimeout(feedbackTimer.current)
+  }, [])
   useEffect(() => {
     const tick = () => {
       const timestamp = Date.now()
@@ -118,10 +132,37 @@ export function DayPanel({ babyId, request, initial, header, children, onWake, r
     return () => { active = false }
   }, [babyId, date, initial, request, revision])
 
+  const refresh = () => {
+    if (refreshing) return
+    if (feedbackTimer.current) {
+      clearTimeout(feedbackTimer.current)
+      feedbackTimer.current = null
+    }
+    setRefreshing(true)
+    setRefreshFeedback(null)
+    const seq = ++refreshSeq.current
+    fetchDashboard(request, babyId, date).then(result => {
+      if (seq !== refreshSeq.current) return
+      setData(result)
+      setError('')
+      setRefreshing(false)
+      setRefreshFeedback('success')
+      feedbackTimer.current = setTimeout(() => setRefreshFeedback(null), 1000)
+    }).catch(() => {
+      if (seq !== refreshSeq.current) return
+      setRefreshing(false)
+      setRefreshFeedback('error')
+      feedbackTimer.current = setTimeout(() => setRefreshFeedback(null), 1000)
+    })
+  }
+  const renderedHeader = typeof header === 'function'
+    ? header({ refreshing, feedback: refreshFeedback, refresh })
+    : header
+
   return (
     <Box className="bf-stack bf-dashboard">
       <Box className="bf-card dashboard-hero">
-        {header}
+        {renderedHeader}
         {day && <LiveStatus day={day} now={now} onWake={onWake} />}
       </Box>
       {error && <Box><Feedback error>{error}</Feedback><Action onClick={() => setRevision(value => value + 1)}>重新加载</Action></Box>}

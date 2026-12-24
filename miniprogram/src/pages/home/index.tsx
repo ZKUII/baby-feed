@@ -58,7 +58,13 @@ function HomeRecords({ household, choose, refresh }: {
   const customize = () => Taro.navigateTo({ url: '/pages/quick-records/index' })
   return (
     <DayPanel key={revision} babyId={baby.id} request={apiRequest}
-      header={<Profile babies={household.babies} current={baby} choose={choose} />}
+      header={controls => (
+        <Profile babies={household.babies} current={baby} choose={choose} refresh={{
+          refreshing: controls.refreshing,
+          feedback: controls.feedback,
+          onRefresh: controls.refresh,
+        }} />
+      )}
       recordIcon={type => <RecordIcon type={type} />}
       onWake={writable ? () => open('wake') : undefined}>
       {writable ? day => {

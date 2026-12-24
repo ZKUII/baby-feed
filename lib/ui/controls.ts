@@ -3,7 +3,7 @@ import type { RecordTypeMeta } from '../record-types'
 
 export type IconName = 'Baby' | 'Droplets' | 'Milk' | 'Moon' | 'Pill' | 'Scale' | 'Thermometer'
   | 'Ruler' | 'Utensils' | 'Clock' | 'ClipboardList' | 'Mars' | 'Venus' | 'Trash2' | 'Copy'
-  | 'UserPlus' | 'Pencil' | 'Link2' | 'Check' | 'Diaper' | 'SlidersHorizontal' | 'RotateCcw'
+  | 'UserPlus' | 'Pencil' | 'Link2' | 'Check' | 'CircleAlert' | 'Diaper' | 'SlidersHorizontal' | 'RotateCcw'
   | 'Play' | 'Pause' | 'Timer' | 'PenLine' | 'ChevronDown' | 'MessageSquarePlus' | RecordTypeMeta['icon']
 export type IconProps = { name: IconName; size: number; className?: string; tone?: RecordTypeMeta['tone'] }
 
