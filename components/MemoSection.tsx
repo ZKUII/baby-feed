@@ -372,7 +372,7 @@ export default function MemoSection({ memoRecords: initialMemos, babyId }: Props
         <StatsPanel>
           <div className="flex items-start justify-between gap-3">
             <div className="flex min-w-0 items-start gap-2.5">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-orange-50 text-brand-700">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-brand-700">
                 <ClipboardList size={18} aria-hidden="true" />
               </span>
               <div className="min-w-0">
@@ -590,7 +590,7 @@ function MemoItem({ memo, onToggle, onEdit, onDelete, toggling, deleting, menuOp
     completed: 'bg-emerald-50 text-emerald-700',
     overdue: 'bg-red-50 text-red-700',
     today: 'bg-amber-50 text-amber-700',
-    upcoming: 'bg-orange-50 text-brand-700',
+    upcoming: 'bg-blue-50 text-brand-700',
   }[dayLabel.tone] : ''
 
   return (

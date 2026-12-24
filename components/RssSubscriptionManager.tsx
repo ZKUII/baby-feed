@@ -122,10 +122,10 @@ export default function RssSubscriptionManager() {
     <div className="mx-auto max-w-3xl space-y-5 p-4 pb-24 sm:p-6">
       <div className="flex items-center gap-3">
         <Link href="/settings" aria-label="返回设置" className="rounded-lg p-2 text-foreground-soft hover:bg-surface-sunken"><ArrowLeft size={22} /></Link>
-        <div><h1 className="flex items-center gap-2 text-2xl font-bold text-foreground"><Rss className="text-orange-500" size={24} />宝宝日报 RSS</h1>
+        <div><h1 className="flex items-center gap-2 text-2xl font-bold text-foreground"><Rss className="text-blue-500" size={24} />宝宝日报 RSS</h1>
           <p className="mt-1 text-sm text-foreground-muted">在阅读器中查看喂养、健康与照护总结</p></div>
       </div>
-      <div className="flex gap-3 rounded-2xl border border-orange-100 bg-orange-50 p-4 text-sm text-brand-700">
+      <div className="flex gap-3 rounded-2xl border border-blue-100 bg-blue-50 p-4 text-sm text-brand-700">
         <LockKeyhole size={20} className="shrink-0" />
         <div><p className="font-medium">每条订阅均需专用密钥访问</p><p className="mt-1 leading-6">私密链接只在创建或重置时显示一次，持有链接即可读取该宝宝的喂养、健康与照护日报。请妥善保存，并仅添加到信任的阅读器；丢失后可重置密钥。</p></div>
       </div>
@@ -139,7 +139,7 @@ export default function RssSubscriptionManager() {
           <textarea id="rss-secret" readOnly value={secret.url} rows={3} spellCheck={false} className={`${inputClass} break-all font-mono text-xs`} />
           <div className="flex flex-wrap gap-2">
             <button type="button" onClick={() => copySecret(secret.url)} className={`${buttonClass} flex items-center gap-2 bg-brand-600 text-white hover:bg-brand-700`}><Copy size={16} />复制订阅链接</button>
-            <a href={secret.url} target="_blank" rel="noopener noreferrer" className={`${buttonClass} bg-white text-brand-700 hover:bg-orange-50`}>预览日报页面 ↗</a>
+            <a href={secret.url} target="_blank" rel="noopener noreferrer" className={`${buttonClass} bg-white text-brand-700 hover:bg-blue-50`}>预览日报页面 ↗</a>
             <button type="button" onClick={() => { if (window.confirm('确认已保存链接？关闭后无法再次查看，可通过重置密钥获取新链接。')) setSecret(null) }} className={`${buttonClass} bg-white text-foreground-soft hover:bg-surface-sunken`}>我已保存，隐藏链接</button>
           </div>
         </section>

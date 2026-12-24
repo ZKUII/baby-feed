@@ -410,7 +410,7 @@ export default function AdminPanel({ currentUserId, onBack }: Props) {
           <button
             onClick={handleCreateInvite}
             disabled={inviteLoading}
-            className="inline-flex items-center rounded-xl bg-orange-50 px-3 py-2 text-sm font-semibold text-brand-700 transition hover:bg-orange-100 disabled:opacity-50"
+            className="inline-flex items-center rounded-xl bg-blue-50 px-3 py-2 text-sm font-semibold text-brand-700 transition hover:bg-blue-100 disabled:opacity-50"
           >
             <Link2 size={14} className="mr-1.5" />
             {inviteLoading ? '生成中...' : '生成邀请链接'}
@@ -431,7 +431,7 @@ export default function AdminPanel({ currentUserId, onBack }: Props) {
               <div
                 key={invite.code}
                 className={`flex items-center justify-between rounded-xl border p-3 ${
-                  invite.usedBy ? 'border-border-soft bg-surface-muted opacity-60' : 'border-orange-100 bg-orange-50/50'
+                  invite.usedBy ? 'border-border-soft bg-surface-muted opacity-60' : 'border-blue-100 bg-blue-50/50'
                 }`}
               >
                 <div className="min-w-0 flex-1">
@@ -446,7 +446,7 @@ export default function AdminPanel({ currentUserId, onBack }: Props) {
                   {!invite.usedBy && (
                     <button
                       onClick={() => handleCopyInviteUrl(invite.code)}
-                      className="p-2 text-brand-600 hover:bg-orange-100 rounded-lg transition"
+                      className="p-2 text-brand-600 hover:bg-blue-100 rounded-lg transition"
                       title="复制邀请链接"
                     >
                       <Copy size={14} />
@@ -484,7 +484,7 @@ export default function AdminPanel({ currentUserId, onBack }: Props) {
               <div
                 key={user.id}
                 className={`p-4 rounded-xl border transition ${
-                  isCurrentUser ? 'border-orange-200 bg-orange-50/50' : 'border-border-soft bg-surface-muted'
+                  isCurrentUser ? 'border-blue-200 bg-blue-50/50' : 'border-border-soft bg-surface-muted'
                 }`}
               >
                 <div className="flex items-start justify-between">
@@ -492,7 +492,7 @@ export default function AdminPanel({ currentUserId, onBack }: Props) {
                     <div className="flex items-center space-x-2">
                       <p className="font-medium text-foreground truncate">{user.name}</p>
                       {isAdmin && (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-brand-700">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-brand-700">
                           <Shield size={10} className="mr-0.5" />
                           管理员
                         </span>
@@ -663,7 +663,7 @@ export default function AdminPanel({ currentUserId, onBack }: Props) {
             </div>
           ) : (
             <form onSubmit={handleUpdateUserPassword} className="space-y-4">
-              <div className="bg-orange-50 border border-orange-200 rounded-xl p-3 mb-4">
+              <div className="bg-blue-50 border border-blue-200 rounded-xl p-3 mb-4">
                 <p className="text-sm text-brand-700">
                   正在为用户 <span className="font-semibold">{selectedUser.name}</span> 重置密码
                 </p>

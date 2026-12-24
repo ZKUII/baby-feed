@@ -473,12 +473,12 @@ export default function StatsComponent({
   }
 
   const palette = {
-    sage: '#6b9a7c',
-    clay: '#c08552',
-    brand: '#f27457',
-    coral: '#e0705f',
-    emerald: '#059669',
-    amber: '#d97706',
+    sage: 'var(--accent-health)',
+    clay: 'var(--accent-bottle)',
+    brand: 'var(--brand)',
+    coral: 'var(--accent-breast)',
+    emerald: 'var(--accent-health)',
+    amber: 'var(--accent-diaper)',
   }
 
   const [babies, setBabies] = useState<Baby[]>(initialBabies)
@@ -1233,7 +1233,7 @@ export default function StatsComponent({
                 </div>
 
                 <div className="mt-4 grid gap-4 xl:grid-cols-2">
-                  <div className="min-w-0 rounded-card border border-orange-100/90 bg-surface p-3.5 shadow-card xl:col-span-2">
+                  <div className="min-w-0 rounded-card border border-blue-100/90 bg-surface p-3.5 shadow-card xl:col-span-2">
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <p className="text-sm font-semibold text-foreground">喂养趋势</p>
@@ -1241,7 +1241,7 @@ export default function StatsComponent({
                           左轴：奶量(ml) · 右轴：亲喂时长(分钟)
                         </p>
                       </div>
-                      <span className="rounded-full bg-orange-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-800/80 border border-orange-100">
+                      <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-800/80 border border-blue-100">
                         双轴独立量纲
                       </span>
                     </div>
@@ -1314,10 +1314,10 @@ export default function StatsComponent({
                   </div>
 
                   {/* Feeding heatmap */}
-                  <div className="min-w-0 rounded-card border border-orange-100/90 bg-surface p-3.5 shadow-card">
+                  <div className="min-w-0 rounded-card border border-blue-100/90 bg-surface p-3.5 shadow-card">
                     <div className="mb-3">
                       <p className="text-sm font-semibold text-foreground">喂养时刻热力图</p>
-                      <p className="mt-1 text-xs text-orange-700">颜色越深代表该时段喂养次数越多</p>
+                      <p className="mt-1 text-xs text-blue-700">颜色越深代表该时段喂养次数越多</p>
                     </div>
                     {(() => {
                       const heatmapRaw = stats.feedingHeatmap || []
@@ -1368,19 +1368,19 @@ export default function StatsComponent({
                       const maxCount = Math.max(...allCounts, 1)
 
                       const getCellStyle = (count: number): string => {
-                        if (count === 0) return 'bg-orange-50/50'
+                        if (count === 0) return 'bg-blue-50/50'
                         const ratio = count / maxCount
-                        if (ratio <= 0.2) return 'bg-orange-100'
-                        if (ratio <= 0.4) return 'bg-orange-200'
-                        if (ratio <= 0.6) return 'bg-orange-300'
-                        if (ratio <= 0.8) return 'bg-orange-400'
-                        return 'bg-orange-500'
+                        if (ratio <= 0.2) return 'bg-blue-100'
+                        if (ratio <= 0.4) return 'bg-blue-200'
+                        if (ratio <= 0.6) return 'bg-blue-300'
+                        if (ratio <= 0.8) return 'bg-blue-400'
+                        return 'bg-blue-500'
                       }
 
                       const getCellText = (count: number): string => {
                         if (count === 0) return ''
                         const ratio = count / maxCount
-                        return ratio > 0.5 ? 'text-white' : 'text-orange-900'
+                        return ratio > 0.5 ? 'text-white' : 'text-blue-900'
                       }
 
                       const formatDateLabel = (dateStr: string) => {
@@ -1436,7 +1436,7 @@ export default function StatsComponent({
                                       </div>
                                     )
                                   })}
-                                  <div className="text-center text-[10px] font-bold text-orange-600" title={`${formatDateLabel(date)} 全天共${dayTotal}次`}>
+                                  <div className="text-center text-[10px] font-bold text-blue-600" title={`${formatDateLabel(date)} 全天共${dayTotal}次`}>
                                     {dayTotal > 0 ? dayTotal : '-'}
                                   </div>
                                 </div>
@@ -1447,12 +1447,12 @@ export default function StatsComponent({
                           <div className="pt-1 flex items-center justify-center gap-1.5 text-[9px] text-foreground-muted">
                             <span>少</span>
                             <div className="flex gap-[2px]">
-                              <div className="w-3.5 h-2.5 rounded-sm bg-orange-50 border border-orange-200/60" />
-                              <div className="w-3.5 h-2.5 rounded-sm bg-orange-100" />
-                              <div className="w-3.5 h-2.5 rounded-sm bg-orange-200" />
-                              <div className="w-3.5 h-2.5 rounded-sm bg-orange-300" />
-                              <div className="w-3.5 h-2.5 rounded-sm bg-orange-400" />
-                              <div className="w-3.5 h-2.5 rounded-sm bg-orange-500" />
+                              <div className="w-3.5 h-2.5 rounded-sm bg-blue-50 border border-blue-200/60" />
+                              <div className="w-3.5 h-2.5 rounded-sm bg-blue-100" />
+                              <div className="w-3.5 h-2.5 rounded-sm bg-blue-200" />
+                              <div className="w-3.5 h-2.5 rounded-sm bg-blue-300" />
+                              <div className="w-3.5 h-2.5 rounded-sm bg-blue-400" />
+                              <div className="w-3.5 h-2.5 rounded-sm bg-blue-500" />
                             </div>
                             <span>多</span>
                           </div>
@@ -1462,7 +1462,7 @@ export default function StatsComponent({
                   </div>
 
                   {/* Sleep duration trend - side by side with heatmap on PC */}
-                  <div className="min-w-0 rounded-card border border-orange-100/90 bg-surface p-3 shadow-card sm:p-3.5">
+                  <div className="min-w-0 rounded-card border border-blue-100/90 bg-surface p-3 shadow-card sm:p-3.5">
                     <div className="flex items-center gap-2">
                       <p className="text-sm font-semibold text-foreground">每日睡眠趋势</p>
                       <p className="hidden text-[11px] text-clay-700 sm:block">按醒来日统计（昨夜整觉 + 当日小睡）</p>
@@ -1555,16 +1555,16 @@ export default function StatsComponent({
                             }} />
                             {isDenseRange ? (
                               <>
-                                <Line type="monotone" dataKey="趋势总时长" stroke="#8f6f9d" strokeWidth={2.25} dot={false} activeDot={{ r: 5 }} name="合计(小时)" />
-                                <Line type="monotone" dataKey="趋势夜睡" stroke="#8f6f9d" strokeDasharray="4 3" strokeWidth={1.5} dot={false} activeDot={false} name="昨夜睡眠(小时)" />
+                                <Line type="monotone" dataKey="趋势总时长" stroke="var(--accent-sleep)" strokeWidth={2.25} dot={false} activeDot={{ r: 5 }} name="合计(小时)" />
+                                <Line type="monotone" dataKey="趋势夜睡" stroke="var(--accent-sleep)" strokeDasharray="4 3" strokeWidth={1.5} dot={false} activeDot={false} name="昨夜睡眠(小时)" />
                               </>
                             ) : (
                               <>
-                                <Bar dataKey="夜间睡眠" stackId="sleep" fill="#8f6f9d" name="昨夜睡眠(小时)" barSize={18} cursor="pointer" onClick={handleSleepBarClick}>
+                                <Bar dataKey="夜间睡眠" stackId="sleep" fill="var(--accent-sleep)" name="昨夜睡眠(小时)" barSize={18} cursor="pointer" onClick={handleSleepBarClick}>
                                   {sleepChartData.map((entry) => (
                                     <Cell
                                       key={`night-${entry.rawDate}`}
-                                      fill="#8f6f9d"
+                                      fill="var(--accent-sleep)"
                                       fillOpacity={entry.isIncomplete ? 0.5 : 1}
                                       stroke={highlightedSleepDate === entry.rawDate ? '#5e4a6b' : undefined}
                                       strokeWidth={highlightedSleepDate === entry.rawDate ? 1.5 : 0}
@@ -1872,7 +1872,7 @@ export default function StatsComponent({
               <section className="rounded-card border border-border-strong bg-surface p-3 shadow-card sm:p-4" aria-labelledby="period-overview-title">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-orange-50 text-brand-700">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-brand-700">
                       <BabyIcon size={18} aria-hidden="true" />
                     </span>
                     <div>
@@ -1910,7 +1910,7 @@ export default function StatsComponent({
                     <Milk size={16} aria-hidden="true" />
                     <h2 id="feeding-insights-title" className="text-sm font-bold">喂养洞察</h2>
                   </div>
-                  <span className="rounded-full bg-orange-50 px-2 py-0.5 text-[11px] font-bold text-brand-700">{rangeLabel}</span>
+                  <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-bold text-brand-700">{rangeLabel}</span>
                 </div>
 
                 <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -1951,7 +1951,7 @@ export default function StatsComponent({
                 {/* Feeding type tags */}
                 <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
                   <span className="rounded-full bg-slate-800 px-2.5 py-0.5 font-semibold text-white">亲喂{totalBreastfeedingSessions}次</span>
-                  <span className="rounded-full bg-orange-100 px-2.5 py-0.5 font-semibold text-brand-700">瓶喂{totalBreastMilkBottleSessions}次</span>
+                  <span className="rounded-full bg-blue-100 px-2.5 py-0.5 font-semibold text-brand-700">瓶喂{totalBreastMilkBottleSessions}次</span>
                   <span className="rounded-full bg-sage-100 px-2.5 py-0.5 font-semibold text-sage-700">奶粉{totalFormulaSessions}次</span>
                   {totalNightFeedings > 0 && (
                     <span className="rounded-full bg-plum-100 px-2.5 py-0.5 font-semibold text-plum-700">夜奶{totalNightFeedings}次</span>
@@ -1961,7 +1961,7 @@ export default function StatsComponent({
                 {/* New insights: intervals + night + L/R ratio */}
                 <div className="mt-2 grid grid-cols-2 gap-1.5">
                   {avgFeedingInterval > 0 && (
-                    <div className="flex items-center gap-2 rounded-lg border border-orange-100 bg-surface px-2.5 py-2">
+                    <div className="flex items-center gap-2 rounded-lg border border-blue-100 bg-surface px-2.5 py-2">
                       <Clock size={14} className="shrink-0 text-brand-500" />
                       <div className="min-w-0">
                         <p className="text-[11px] text-foreground-muted">平均喂养间隔</p>
@@ -2167,12 +2167,12 @@ export default function StatsComponent({
                         <Legend wrapperStyle={{ fontSize: 12 }} />
                         {isDenseRange ? (
                           <>
-                            <Line type="monotone" dataKey="小便" stroke="#c08552" strokeWidth={2} dot={false} activeDot={{ r: 5 }} name="小便" />
+                            <Line type="monotone" dataKey="小便" stroke="var(--accent-bottle)" strokeWidth={2} dot={false} activeDot={{ r: 5 }} name="小便" />
                             <Line type="monotone" dataKey="大便" stroke="#d97706" strokeWidth={2} dot={false} activeDot={{ r: 5 }} name="大便" />
                           </>
                         ) : (
                           <>
-                            <Bar dataKey="小便" fill="#c08552" name="小便" radius={[2, 2, 0, 0]} stackId="diaper" maxBarSize={32}>
+                            <Bar dataKey="小便" fill="var(--accent-bottle)" name="小便" radius={[2, 2, 0, 0]} stackId="diaper" maxBarSize={32}>
                               <LabelList dataKey="小便" position="inside" fill="#fff" fontSize={10} fontWeight={600} />
                             </Bar>
                             <Bar dataKey="大便" fill="#d97706" name="大便" radius={[2, 2, 0, 0]} stackId="diaper" maxBarSize={32}>
@@ -2216,7 +2216,7 @@ export default function StatsComponent({
                         {isDenseRange ? (
                           <>
                             <Line type="monotone" dataKey="亲喂" stroke={palette.coral} strokeWidth={2} dot={false} activeDot={{ r: 5 }} name="亲喂" />
-                            <Line type="monotone" dataKey="瓶喂" stroke="#c08552" strokeWidth={2} dot={false} activeDot={{ r: 5 }} name="瓶喂" />
+                            <Line type="monotone" dataKey="瓶喂" stroke="var(--accent-bottle)" strokeWidth={2} dot={false} activeDot={{ r: 5 }} name="瓶喂" />
                             <Line type="monotone" dataKey="奶粉" stroke={palette.sage} strokeWidth={2} dot={false} activeDot={{ r: 5 }} name="奶粉" />
                           </>
                         ) : (
@@ -2227,7 +2227,7 @@ export default function StatsComponent({
                             return <text x={Number(x) + Number(width) / 2} y={Number(y) + Number(height) / 2} textAnchor="middle" dominantBaseline="central" fill="#fff" fontSize={9} fontWeight={600}>{value}</text>
                           }} />
                         </Bar>
-                        <Bar dataKey="瓶喂" fill="#c08552" name="瓶喂" radius={[2, 2, 0, 0]} stackId="feed" maxBarSize={32}>
+                        <Bar dataKey="瓶喂" fill="var(--accent-bottle)" name="瓶喂" radius={[2, 2, 0, 0]} stackId="feed" maxBarSize={32}>
                           <LabelList dataKey="瓶喂" content={({ x, y, width, height, value }) => {
                             if (!value || Number(value) === 0 || !height || Number(height) < 16 || !width || Number(width) < 14) return null
                             return <text x={Number(x) + Number(width) / 2} y={Number(y) + Number(height) / 2} textAnchor="middle" dominantBaseline="central" fill="#fff" fontSize={9} fontWeight={600}>{value}</text>
@@ -2282,7 +2282,7 @@ export default function StatsComponent({
                         ) : (
                           <>
                             <Bar dataKey="左乳" fill={palette.coral} name="左乳(分钟)" radius={[3, 3, 0, 0]} maxBarSize={28}>
-                              <LabelList dataKey="左乳" position="top" fill="#de5b3f" fontSize={10} fontWeight={600} />
+                              <LabelList dataKey="左乳" position="top" fill="var(--accent-breast)" fontSize={10} fontWeight={600} />
                             </Bar>
                             <Bar dataKey="右乳" fill="#ea580c" name="右乳(分钟)" radius={[3, 3, 0, 0]} maxBarSize={28}>
                               <LabelList dataKey="右乳" position="top" fill="#c2410c" fontSize={10} fontWeight={600} />
@@ -2315,7 +2315,7 @@ export default function StatsComponent({
                     {uniqueMedications.map(name => {
                       const count = medicationRecords.filter(r => r.medicationName === name).length
                       return (
-                        <span key={name} className="rounded-full border border-orange-100 bg-orange-50 px-2.5 py-0.5 text-xs font-medium text-brand-700">
+                        <span key={name} className="rounded-full border border-blue-100 bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-brand-700">
                           {name} ×{count}
                         </span>
                       )
@@ -2590,12 +2590,12 @@ export default function StatsComponent({
                         <ComposedChart data={mergedData} margin={{ top: 10, right: 15, left: -5, bottom: 0 }} style={{ outline: 'none' }}>
                           <defs>
                             <linearGradient id="whoHeightOuter" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="0%" stopColor="#c08552" stopOpacity={0.08} />
-                              <stop offset="100%" stopColor="#c08552" stopOpacity={0.03} />
+                              <stop offset="0%" stopColor="var(--accent-bottle)" stopOpacity={0.08} />
+                              <stop offset="100%" stopColor="var(--accent-bottle)" stopOpacity={0.03} />
                             </linearGradient>
                             <linearGradient id="whoHeightInner" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="0%" stopColor="#c08552" stopOpacity={0.18} />
-                              <stop offset="100%" stopColor="#c08552" stopOpacity={0.08} />
+                              <stop offset="0%" stopColor="var(--accent-bottle)" stopOpacity={0.18} />
+                              <stop offset="100%" stopColor="var(--accent-bottle)" stopOpacity={0.08} />
                             </linearGradient>
                           </defs>
                           <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
@@ -2646,7 +2646,7 @@ export default function StatsComponent({
                           <Area type="monotone" dataKey="P15" stroke="none" fill="var(--chart-mask)" connectNulls />
                           <Line type="monotone" dataKey="P3" stroke="#ecd0b4" strokeWidth={1} strokeDasharray="4 3" dot={false} connectNulls />
                           <Line type="monotone" dataKey="P15" stroke="#dcb18c" strokeWidth={1} strokeDasharray="4 3" dot={false} connectNulls />
-                          <Line type="monotone" dataKey="P50" stroke="#c08552" strokeWidth={1.5} strokeDasharray="6 3" dot={false} connectNulls />
+                          <Line type="monotone" dataKey="P50" stroke="var(--accent-bottle)" strokeWidth={1.5} strokeDasharray="6 3" dot={false} connectNulls />
                           <Line type="monotone" dataKey="P85" stroke="#dcb18c" strokeWidth={1} strokeDasharray="4 3" dot={false} connectNulls />
                           <Line type="monotone" dataKey="P97" stroke="#ecd0b4" strokeWidth={1} strokeDasharray="4 3" dot={false} connectNulls />
                           <Line
@@ -2667,7 +2667,7 @@ export default function StatsComponent({
                       </StableResponsiveChart>
                       <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-foreground-muted">
                         <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-full" style={{ backgroundColor: palette.clay }} />宝宝实际</span>
-                        <span className="flex items-center gap-1"><span className="inline-block h-0.5 w-4 border-t-2 border-dashed" style={{ borderColor: '#c08552' }} />P50 中位数</span>
+                        <span className="flex items-center gap-1"><span className="inline-block h-0.5 w-4 border-t-2 border-dashed" style={{ borderColor: 'var(--accent-bottle)' }} />P50 中位数</span>
                         <span className="flex items-center gap-1"><span className="inline-block h-3 w-4 rounded" style={{ backgroundColor: 'rgba(192,133,82,0.15)' }} />P15–P85</span>
                         <span className="flex items-center gap-1"><span className="inline-block h-3 w-4 rounded" style={{ backgroundColor: 'rgba(192,133,82,0.06)' }} />P3–P97</span>
                       </div>

@@ -11,15 +11,15 @@ export default defineAppConfig({
     'pages/quick-records/index',
   ],
   window: {
-    backgroundColor: '#fffbf5',
+    backgroundColor: '#f0f9ff',
     backgroundTextStyle: 'dark',
-    navigationBarBackgroundColor: '#fffbf5',
+    navigationBarBackgroundColor: '#f0f9ff',
     navigationBarTitleText: 'Baby Feed',
     navigationBarTextStyle: 'black',
   },
   tabBar: {
-    color: '#7a6659',
-    selectedColor: '#f27457',
+    color: '#64748b',
+    selectedColor: '#3b82f6',
     backgroundColor: '#ffffff',
     borderStyle: 'white',
     list: [

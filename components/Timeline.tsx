@@ -234,12 +234,12 @@ const TimelineRecordItem = memo(function TimelineRecordItem({
   const isMenuOpen = menuOpenId === record.id
 
   return (
-    <div className="flex items-center justify-between gap-2 px-3 py-2.5 bg-surface hover:bg-orange-50/40 rounded-element border border-orange-100/70 transition">
+    <div className="flex items-center justify-between gap-2 px-3 py-2.5 bg-surface hover:bg-blue-50/40 rounded-element border border-blue-100/70 transition">
       <div className="flex items-center gap-2.5 min-w-0 flex-1">
         <span className="w-11 shrink-0 font-mono text-xs font-semibold text-clay-700 tabular-nums">
           {formatBeijingTime(time)}
         </span>
-        <div className="w-8 h-8 rounded-full bg-orange-50/90 border border-orange-100/80 flex items-center justify-center flex-shrink-0">
+        <div className="w-8 h-8 rounded-full bg-blue-50/90 border border-blue-100/80 flex items-center justify-center flex-shrink-0">
           {getRecordIcon(record.type)}
         </div>
         <div className="min-w-0 flex-1">
@@ -254,7 +254,7 @@ const TimelineRecordItem = memo(function TimelineRecordItem({
             )}
           </div>
           {record.notes && (
-            <p className="text-xs text-stone-400 truncate mt-0.5">{record.notes}</p>
+            <p className="text-xs text-slate-400 truncate mt-0.5">{record.notes}</p>
           )}
         </div>
       </div>
@@ -298,9 +298,9 @@ const TimelineRecordSection = memo(function TimelineRecordSection({
     <div>
       <div className="flex items-center gap-2 px-3 pt-3 pb-1.5">
         <span className="text-xs font-bold text-foreground-soft">{label}</span>
-        <span className="text-[10px] text-stone-400 font-mono">{timeRange}</span>
-        <div className="flex-1 h-px bg-orange-100/80"></div>
-        <span className="text-[11px] font-medium text-stone-400">{records.length}条</span>
+        <span className="text-[10px] text-slate-400 font-mono">{timeRange}</span>
+        <div className="flex-1 h-px bg-blue-100/80"></div>
+        <span className="text-[11px] font-medium text-slate-400">{records.length}条</span>
       </div>
       <div className="space-y-1.5 px-3 pb-3">
         {records.map((record) => (
@@ -780,7 +780,7 @@ export default function TimelineComponent({
       <div className="max-w-4xl mx-auto px-4 py-8">
         <div className="text-center py-16">
           <h2 className="text-2xl font-bold text-foreground mb-2">还没有添加宝宝</h2>
-          <p className="text-stone-600 mb-6">请先添加宝宝信息开始记录</p>
+          <p className="text-slate-600 mb-6">请先添加宝宝信息开始记录</p>
           <Link href="/settings" className="inline-flex items-center px-6 py-3 gradient-primary text-white rounded-button shadow-elevated hover:opacity-95 transition">
             添加宝宝
           </Link>
@@ -803,7 +803,7 @@ export default function TimelineComponent({
   return (
     <div className="max-w-4xl mx-auto px-3 sm:px-4 py-3.5 space-y-3.5">
 
-      <div className="bg-white rounded-card p-3 shadow-card border border-orange-100/80">
+      <div className="bg-white rounded-card p-3 shadow-card border border-blue-100/80">
         <div className="flex items-center justify-between gap-2">
           <button
             onClick={goToPreviousDay}
@@ -822,8 +822,8 @@ export default function TimelineComponent({
             disabled={!previousValidDate}
             className={`mobile-touch-target inline-flex flex-shrink-0 items-center justify-center rounded-xl transition ${
               previousValidDate
-                ? 'bg-orange-50/70 text-foreground hover:bg-orange-100/70'
-                : 'cursor-not-allowed bg-stone-50 text-stone-300'
+                ? 'bg-blue-50/70 text-foreground hover:bg-blue-100/70'
+                : 'cursor-not-allowed bg-slate-50 text-slate-300'
             }`}
           >
             <ChevronLeft size={22} />
@@ -834,7 +834,7 @@ export default function TimelineComponent({
               <button
                 type="button"
                 onClick={openCalendarPicker}
-                className="mt-0.5 inline-flex rounded-lg px-2 py-0.5 text-xs text-stone-500 transition hover:bg-orange-50 hover:text-brand-600"
+                className="mt-0.5 inline-flex rounded-lg px-2 py-0.5 text-xs text-slate-500 transition hover:bg-blue-50 hover:text-brand-600"
                 aria-expanded={isCalendarOpen}
                 aria-haspopup="dialog"
               >
@@ -855,10 +855,10 @@ export default function TimelineComponent({
             </div>
 
             {isCalendarOpen && (
-              <div className="absolute left-1/2 top-full z-20 mt-2 w-full max-w-xs -translate-x-1/2 rounded-2xl border border-orange-100 bg-white p-3 text-left shadow-xl">
+              <div className="absolute left-1/2 top-full z-20 mt-2 w-full max-w-xs -translate-x-1/2 rounded-2xl border border-blue-100 bg-white p-3 text-left shadow-xl">
                 <div className="mb-2">
                   <p className="text-sm font-semibold text-foreground">快捷切换日期</p>
-                  <p className="mt-1 text-xs text-stone-500">只支持切换到已有记录的日期</p>
+                  <p className="mt-1 text-xs text-slate-500">只支持切换到已有记录的日期</p>
                 </div>
                 <input
                   type="date"
@@ -867,7 +867,7 @@ export default function TimelineComponent({
                   max={validDates[0] || currentDateStr}
                   onChange={handleCalendarDateChange}
                   list="timeline-valid-dates"
-                  className="w-full rounded-xl border border-orange-200/80 bg-orange-50/40 px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-brand-500 focus:bg-white"
+                  className="w-full rounded-xl border border-blue-200/80 bg-blue-50/40 px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-brand-500 focus:bg-white"
                 />
                 <datalist id="timeline-valid-dates">
                   {validDates.map((dateStr) => (
@@ -893,7 +893,7 @@ export default function TimelineComponent({
                       className={`rounded-full px-3 py-1.5 text-xs transition ${
                         dateStr === currentDateStr
                           ? 'bg-brand-500 text-white'
-                          : 'bg-orange-50 text-stone-600 hover:bg-orange-100'
+                          : 'bg-blue-50 text-slate-600 hover:bg-blue-100'
                       }`}
                     >
                       {formatDateLabel(dateStringToBeijingDate(dateStr))}
@@ -920,8 +920,8 @@ export default function TimelineComponent({
             disabled={!nextValidDate}
             className={`mobile-touch-target inline-flex flex-shrink-0 items-center justify-center rounded-xl transition ${
               nextValidDate
-                ? 'bg-orange-50/70 text-foreground hover:bg-orange-100/70'
-                : 'cursor-not-allowed bg-stone-50 text-stone-300'
+                ? 'bg-blue-50/70 text-foreground hover:bg-blue-100/70'
+                : 'cursor-not-allowed bg-slate-50 text-slate-300'
             }`}
           >
             <ChevronRight size={22} />
@@ -929,7 +929,7 @@ export default function TimelineComponent({
         </div>
       </div>
 
-      <div className="bg-white rounded-card p-3 shadow-card border border-orange-100/80 space-y-2.5">
+      <div className="bg-white rounded-card p-3 shadow-card border border-blue-100/80 space-y-2.5">
         <div className="flex items-center justify-between">
           <h3 className="font-bold text-foreground text-sm">当日概览</h3>
           <div className="flex items-center gap-1.5">
@@ -937,7 +937,7 @@ export default function TimelineComponent({
               className={`px-2 py-0.5 rounded-full text-[11px] font-semibold border ${
                 timelineSummary.adGiven
                   ? 'bg-emerald-50 text-emerald-700 border-emerald-200/80'
-                  : 'bg-stone-50 text-stone-400 border-stone-200/80'
+                  : 'bg-slate-50 text-slate-400 border-slate-200/80'
               }`}
             >
               AD {timelineSummary.adGiven ? '已补' : '未补'}
@@ -946,7 +946,7 @@ export default function TimelineComponent({
               className={`px-2 py-0.5 rounded-full text-[11px] font-semibold border ${
                 timelineSummary.vitaminDGiven
                   ? 'bg-emerald-50 text-emerald-700 border-emerald-200/80'
-                  : 'bg-stone-50 text-stone-400 border-stone-200/80'
+                  : 'bg-slate-50 text-slate-400 border-slate-200/80'
               }`}
             >
               维D {timelineSummary.vitaminDGiven ? '已补' : '未补'}
@@ -964,9 +964,9 @@ export default function TimelineComponent({
             <p className="text-[11px] font-semibold text-pink-600">母乳</p>
             <p className="text-lg font-extrabold text-foreground tabular-nums leading-tight mt-0.5">
               {breastMilkCount(timelineSummary)}
-              <span className="text-xs font-medium text-stone-500 ml-0.5">次</span>
+              <span className="text-xs font-medium text-slate-500 ml-0.5">次</span>
             </p>
-            <p className="text-[10px] text-stone-500 leading-tight mt-0.5 truncate">
+            <p className="text-[10px] text-slate-500 leading-tight mt-0.5 truncate">
               亲喂 {timelineSummary.breastFeedingCount}次
             </p>
             {timelineSummary.breastBottleCount > 0 && (
@@ -979,9 +979,9 @@ export default function TimelineComponent({
             <p className="text-[11px] font-semibold text-sage-600">奶粉</p>
             <p className="text-lg font-extrabold text-foreground tabular-nums leading-tight mt-0.5">
               {timelineSummary.totalFormulaAmount}
-              <span className="text-xs font-medium text-stone-500 ml-0.5">ml</span>
+              <span className="text-xs font-medium text-slate-500 ml-0.5">ml</span>
             </p>
-            <p className="text-[10px] text-stone-500 leading-tight mt-0.5">
+            <p className="text-[10px] text-slate-500 leading-tight mt-0.5">
               共喂 {timelineSummary.formulaCount}次
             </p>
           </div>
@@ -992,12 +992,12 @@ export default function TimelineComponent({
                 ? formatDurationChinese(timelineSummary.sleepTotalMinutes, true)
                 : '0分'}
             </p>
-            <p className="text-[10px] text-stone-500 leading-tight mt-0.5">
+            <p className="text-[10px] text-slate-500 leading-tight mt-0.5">
               共 {timelineSummary.sleepCount}段
             </p>
-            <p className="text-[10px] text-stone-400 leading-tight mt-0.5 tabular-nums">
+            <p className="text-[10px] text-slate-400 leading-tight mt-0.5 tabular-nums">
               昨夜 {timelineSummary.sleepNightMinutes ? formatDurationChinese(timelineSummary.sleepNightMinutes, true) : '—'}
-              <span className="text-stone-300"> · </span>
+              <span className="text-slate-300"> · </span>
               小睡 {timelineSummary.sleepDaytimeMinutes ? formatDurationChinese(timelineSummary.sleepDaytimeMinutes, true) : '—'}
             </p>
           </div>
@@ -1006,15 +1006,15 @@ export default function TimelineComponent({
             <p className="text-base font-extrabold text-foreground tabular-nums leading-tight mt-0.5">
               小便 {timelineSummary.peeCount} · 大便 {timelineSummary.poopCount}
             </p>
-            <p className="text-[10px] text-stone-500 leading-tight mt-0.5">
+            <p className="text-[10px] text-slate-500 leading-tight mt-0.5">
               当日合计次数
             </p>
           </div>
         </div>
       </div>
 
-      <div className="bg-white rounded-card shadow-card border border-orange-100/80">
-        <div className="flex flex-wrap items-center justify-between gap-2 px-3 pt-3 pb-1.5 border-b border-orange-100/60">
+      <div className="bg-white rounded-card shadow-card border border-blue-100/80">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-3 pt-3 pb-1.5 border-b border-blue-100/60">
           <div className="flex items-center gap-1.5 overflow-x-auto mobile-scroll-row">
             {categoryTabs.map((tab) => {
               const isActive = activeCategory === tab.key
@@ -1027,11 +1027,11 @@ export default function TimelineComponent({
                   className={`shrink-0 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium transition ${
                     isActive
                       ? 'bg-brand-500 text-white shadow-sm'
-                      : 'bg-orange-50/70 text-stone-600 hover:bg-orange-100/70'
+                      : 'bg-blue-50/70 text-slate-600 hover:bg-blue-100/70'
                   }`}
                 >
                   <span>{tab.label}</span>
-                  <span className={`text-[10px] ${isActive ? 'text-white/90' : 'text-stone-400'}`}>
+                  <span className={`text-[10px] ${isActive ? 'text-white/90' : 'text-slate-400'}`}>
                     {count}
                   </span>
                 </button>
@@ -1048,11 +1048,11 @@ export default function TimelineComponent({
 
         <div className={isFetchingRecords ? 'opacity-70 transition-opacity' : 'transition-opacity'}>
           {records.length === 0 ? (
-            <div className="text-center py-10 text-stone-500">
+            <div className="text-center py-10 text-slate-500">
               <p>这一天没有记录</p>
             </div>
           ) : filteredRecords.length === 0 ? (
-            <div className="text-center py-10 text-stone-500">
+            <div className="text-center py-10 text-slate-500">
               <p className="text-sm">当前分类下没有记录</p>
               <button
                 type="button"

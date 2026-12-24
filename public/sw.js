@@ -1,15 +1,16 @@
 /// <reference lib="webworker" />
 
-const CACHE_NAME = 'baby-feed-v10'
+const CACHE_NAME = 'baby-feed-v11'
 const OFFLINE_URL = '/offline'
 
 // 预缓存的静态资源
 const PRECACHE_URLS = [
   '/offline',
   '/manifest.json',
-  '/icon.svg',
-  '/icons/icon-192x192.png?v=9',
-  '/icons/icon-512x512.png?v=9',
+  '/icon.svg?v=10',
+  '/icon-warm.svg?v=1',
+  '/icons/icon-192x192.png?v=10',
+  '/icons/icon-512x512.png?v=10',
 ]
 
 // 安装事件：预缓存核心资源

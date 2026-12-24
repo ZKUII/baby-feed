@@ -357,7 +357,7 @@ export default function WebhookManager({ onBack }: Props) {
       </div>
 
       {/* Info Card */}
-      <div className="bg-white rounded-card p-4 sm:p-5 shadow-card border border-orange-50">
+      <div className="bg-white rounded-card p-4 sm:p-5 shadow-card border border-blue-50">
         <div className="flex items-start space-x-3">
           <Shield size={18} className="text-brand-500 mt-0.5 flex-shrink-0" />
           <div className="text-sm text-foreground-soft">
@@ -365,7 +365,7 @@ export default function WebhookManager({ onBack }: Props) {
             <p>
               配置 Webhook 后，当记录发生变化时系统会自动向您的 URL 发送 HTTP POST 请求。
               每个请求通过
-              <code className="bg-orange-50 px-1.5 py-0.5 rounded text-xs text-brand-700 mx-0.5">X-Webhook-Signature</code>
+              <code className="bg-blue-50 px-1.5 py-0.5 rounded text-xs text-brand-700 mx-0.5">X-Webhook-Signature</code>
               头携带 HMAC-SHA256 签名。
             </p>
           </div>
@@ -373,7 +373,7 @@ export default function WebhookManager({ onBack }: Props) {
       </div>
 
       {/* Endpoint List */}
-      <div className="bg-white rounded-card p-4 shadow-card border border-orange-50 sm:p-5">
+      <div className="bg-white rounded-card p-4 shadow-card border border-blue-50 sm:p-5">
         <div className="flex items-center justify-between gap-3 mb-4">
           <h2 className="text-base font-bold text-foreground">
             我的 Webhook
@@ -450,7 +450,7 @@ export default function WebhookManager({ onBack }: Props) {
                         {endpoint.events.map(event => (
                           <span
                             key={event}
-                            className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-orange-50 text-brand-600"
+                            className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-blue-50 text-brand-600"
                           >
                             {EVENT_LABELS[event] || event}
                           </span>
@@ -583,7 +583,7 @@ export default function WebhookManager({ onBack }: Props) {
       </div>
 
       {/* Signature verification */}
-      <div className="bg-white rounded-card p-4 shadow-card border border-orange-50 sm:p-5">
+      <div className="bg-white rounded-card p-4 shadow-card border border-blue-50 sm:p-5">
         <h2 className="text-base font-bold text-foreground mb-3">签名验证示例</h2>
         <p className="text-xs text-foreground-muted mb-3">
           使用 Secret 验证 <code className="bg-surface-sunken px-1 py-0.5 rounded text-[11px]">X-Webhook-Signature</code> 头确保请求来自本系统：
@@ -654,7 +654,7 @@ function verifyWebhook(body, signature, secret) {
                 <label className="block text-sm font-medium text-foreground-soft mb-2">订阅事件</label>
 
                 {/* Select All */}
-                <label className="flex items-center gap-3 px-3 py-2 rounded-element border border-orange-200 bg-orange-50/50 mb-2.5 cursor-pointer transition hover:bg-orange-50">
+                <label className="flex items-center gap-3 px-3 py-2 rounded-element border border-blue-200 bg-blue-50/50 mb-2.5 cursor-pointer transition hover:bg-blue-50">
                   <input
                     type="checkbox"
                     checked={newEvents.includes('*')}

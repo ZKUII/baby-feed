@@ -118,7 +118,7 @@ export default function Dashboard({ initialBabies, initialDay, initialQuickRecor
         })}>
         {selected.role !== 'VIEWER' && (
           <QuickRecordPanel keys={initialQuickRecordKeys} onSelect={openQuickRecord}
-            customize={<Link href="/settings" className="inline-flex items-center gap-1 text-xs font-medium text-stone-400 hover:text-brand-600 transition">
+            customize={<Link href="/settings" className="inline-flex items-center gap-1 text-xs font-medium text-slate-400 hover:text-brand-600 transition">
               <SlidersHorizontal size={12} />自定义
             </Link>} />
         )}

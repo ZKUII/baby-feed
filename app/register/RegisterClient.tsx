@@ -69,13 +69,14 @@ export default function RegisterClient({ allowRegistration }: RegisterClientProp
         <div className="w-full max-w-sm space-y-10">
           {/* Logo */}
           <div className="text-center">
-            <Image className="mx-auto mb-3 h-16 w-16" src="/icon.svg" alt="" width={64} height={64} priority />
+            <Image className="mx-auto mb-3 h-16 w-16 palette-icon-cool" src="/icon.svg?v=10" alt="" width={64} height={64} priority />
+            <Image className="mx-auto mb-3 h-16 w-16 palette-icon-warm" src="/icon-warm.svg?v=1" alt="" width={64} height={64} priority />
             <h1 className="text-2xl font-extrabold text-foreground tracking-tight">Baby Feed</h1>
             <p className="text-foreground-muted mt-1 text-sm mb-4">宝宝喂养记录</p>
           </div>
 
           {/* 注册关闭提示 */}
-          <div className="bg-white p-6 sm:p-8 rounded-card shadow-card border border-orange-100/60 text-center auth-card-animate">
+          <div className="bg-white p-6 sm:p-8 rounded-card shadow-card border border-blue-100/60 text-center auth-card-animate">
             <div className="w-14 h-14 bg-amber-50 border border-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
               <svg className="w-6 h-6 text-amber-500" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
@@ -103,9 +104,10 @@ export default function RegisterClient({ allowRegistration }: RegisterClientProp
       <div className="w-full max-w-sm space-y-10">
         {/* Logo */}
         <div className="text-center">
-          <Image className="mx-auto mb-3 h-14 w-14" src="/icon.svg" alt="" width={56} height={56} priority />
-          <h1 className="text-2xl font-extrabold text-stone-800 tracking-tight">Baby Feed</h1>
-          <p className="text-stone-500 mt-1 text-sm mb-4">
+          <Image className="mx-auto mb-3 h-14 w-14 palette-icon-cool" src="/icon.svg?v=10" alt="" width={56} height={56} priority />
+          <Image className="mx-auto mb-3 h-14 w-14 palette-icon-warm" src="/icon-warm.svg?v=1" alt="" width={56} height={56} priority />
+          <h1 className="text-2xl font-extrabold text-slate-800 tracking-tight">Baby Feed</h1>
+          <p className="text-slate-500 mt-1 text-sm mb-4">
             {inviteCode ? '通过邀请链接注册' : '创建您的账号'}
           </p>
         </div>
@@ -113,7 +115,7 @@ export default function RegisterClient({ allowRegistration }: RegisterClientProp
         {/* 表单卡片 */}
         <form
           onSubmit={handleSubmit}
-          className="bg-white/95 p-6 sm:p-8 rounded-card shadow-card border border-orange-100 auth-card-animate"
+          className="bg-white/95 p-6 sm:p-8 rounded-card shadow-card border border-blue-100 auth-card-animate"
         >
           {inviteCode && (
             <div className="bg-emerald-50 border border-emerald-200 rounded-element p-3 text-sm text-emerald-700 mb-5">
@@ -123,7 +125,7 @@ export default function RegisterClient({ allowRegistration }: RegisterClientProp
 
           <div className="space-y-4">
             <div>
-              <label htmlFor="name" className="block text-sm font-medium text-stone-700 mb-1.5">
+              <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-1.5">
                 姓名
               </label>
               <input
@@ -132,14 +134,14 @@ export default function RegisterClient({ allowRegistration }: RegisterClientProp
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
-                className="w-full px-4 py-3 border border-orange-100 rounded-element bg-orange-50/30 text-stone-900 placeholder:text-stone-400 focus:ring-2 focus:ring-brand-500/25 focus:border-brand-500 focus:bg-white outline-none transition-all duration-200"
+                className="w-full px-4 py-3 border border-blue-100 rounded-element bg-blue-50/30 text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-brand-500/25 focus:border-brand-500 focus:bg-white outline-none transition-all duration-200"
                 placeholder="请输入姓名"
                 autoComplete="name"
               />
             </div>
 
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-stone-700 mb-1.5">
+              <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1.5">
                 邮箱
               </label>
               <input
@@ -148,14 +150,14 @@ export default function RegisterClient({ allowRegistration }: RegisterClientProp
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full px-4 py-3 border border-orange-100 rounded-element bg-orange-50/30 text-stone-900 placeholder:text-stone-400 focus:ring-2 focus:ring-brand-500/25 focus:border-brand-500 focus:bg-white outline-none transition-all duration-200"
+                className="w-full px-4 py-3 border border-blue-100 rounded-element bg-blue-50/30 text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-brand-500/25 focus:border-brand-500 focus:bg-white outline-none transition-all duration-200"
                 placeholder="请输入邮箱"
                 autoComplete="email"
               />
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-stone-700 mb-1.5">
+              <label htmlFor="password" className="block text-sm font-medium text-slate-700 mb-1.5">
                 密码
               </label>
               <input
@@ -164,14 +166,14 @@ export default function RegisterClient({ allowRegistration }: RegisterClientProp
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="w-full px-4 py-3 border border-orange-100 rounded-element bg-orange-50/30 text-stone-900 placeholder:text-stone-400 focus:ring-2 focus:ring-brand-500/25 focus:border-brand-500 focus:bg-white outline-none transition-all duration-200"
+                className="w-full px-4 py-3 border border-blue-100 rounded-element bg-blue-50/30 text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-brand-500/25 focus:border-brand-500 focus:bg-white outline-none transition-all duration-200"
                 placeholder="至少8位，需包含字母和数字"
                 autoComplete="new-password"
               />
             </div>
 
             <div>
-              <label htmlFor="confirmPassword" className="block text-sm font-medium text-stone-700 mb-1.5">
+              <label htmlFor="confirmPassword" className="block text-sm font-medium text-slate-700 mb-1.5">
                 确认密码
               </label>
               <input
@@ -180,7 +182,7 @@ export default function RegisterClient({ allowRegistration }: RegisterClientProp
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 required
-                className="w-full px-4 py-3 border border-orange-100 rounded-element bg-orange-50/30 text-stone-900 placeholder:text-stone-400 focus:ring-2 focus:ring-brand-500/25 focus:border-brand-500 focus:bg-white outline-none transition-all duration-200"
+                className="w-full px-4 py-3 border border-blue-100 rounded-element bg-blue-50/30 text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-brand-500/25 focus:border-brand-500 focus:bg-white outline-none transition-all duration-200"
                 placeholder="请再次输入密码"
                 autoComplete="new-password"
               />
@@ -203,7 +205,7 @@ export default function RegisterClient({ allowRegistration }: RegisterClientProp
               {loading ? '注册中...' : '注册'}
             </button>
 
-            <p className="mt-4 text-center text-sm text-stone-500">
+            <p className="mt-4 text-center text-sm text-slate-500">
               已有账号？
               <Link href="/login" className="text-brand-600 hover:text-brand-500 font-medium ml-1">
                 立即登录

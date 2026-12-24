@@ -2,13 +2,18 @@
 
 import { useSyncExternalStore } from 'react'
 import {
+  DEFAULT_COLOR_PALETTE,
   DEFAULT_THEME_PREFERENCE,
+  PALETTE_CHANGE_EVENT,
+  PALETTE_STORAGE_KEY,
   SYSTEM_THEME_QUERY,
   THEME_CHANGE_EVENT,
-  THEME_COLORS,
   THEME_STORAGE_KEY,
+  parseColorPalette,
   parseThemePreference,
   resolveTheme,
+  themeColorFor,
+  type ColorPalette,
   type ResolvedTheme,
   type ThemePreference,
 } from './theme'
@@ -34,14 +39,23 @@ export function readThemePreference(): ThemePreference {
   }
 }
 
+export function readColorPalette(): ColorPalette {
+  if (!hasDom()) return DEFAULT_COLOR_PALETTE
+  try {
+    return parseColorPalette(window.localStorage.getItem(PALETTE_STORAGE_KEY))
+  } catch {
+    return DEFAULT_COLOR_PALETTE
+  }
+}
+
 export function resolveActiveTheme(preference: ThemePreference = readThemePreference()): ResolvedTheme {
   return resolveTheme(preference, getSystemPrefersDark())
 }
 
-/** 让浏览器/系统 UI（Safari 工具栏、iOS PWA 状态栏区域等）的 theme-color 与当前生效主题一致 */
-function syncThemeColor(theme: ResolvedTheme) {
+/** 让浏览器/系统 UI（Safari 工具栏、iOS PWA 状态栏区域等）的 theme-color 与当前生效主题/配色一致 */
+function syncThemeColor(theme: ResolvedTheme, palette: ColorPalette = readColorPalette()) {
   if (typeof document === 'undefined') return
-  const color = THEME_COLORS[theme]
+  const color = themeColorFor(palette, theme)
   const metas = Array.from(document.head.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]'))
   if (metas.length === 0) {
     const meta = document.createElement('meta')
@@ -64,37 +78,54 @@ export function applyThemePreference(preference: ThemePreference = readThemePref
   const resolved = resolveActiveTheme(preference)
   if (typeof document !== 'undefined') {
     document.documentElement.dataset.theme = resolved
-    syncThemeColor(resolved)
   }
+  syncThemeColor(resolved)
   return resolved
+}
+
+export function applyColorPalette(palette: ColorPalette = readColorPalette()): ColorPalette {
+  if (typeof document !== 'undefined') {
+    document.documentElement.dataset.palette = palette
+  }
+  syncThemeColor(resolveActiveTheme(), palette)
+  return palette
+}
+
+export function applyAllThemeSettings() {
+  if (!hasDom()) return
+  const resolved = resolveActiveTheme()
+  const palette = readColorPalette()
+  document.documentElement.dataset.theme = resolved
+  document.documentElement.dataset.palette = palette
+  syncThemeColor(resolved, palette)
 }
 
 export function subscribeTheme(onChange: () => void): () => void {
   if (!hasDom()) return () => {}
   const media = mediaQuery()
-  const handleSystemChange = () => {
-    applyThemePreference()
+  const handleEnvironmentChange = () => {
+    applyAllThemeSettings()
     onChange()
   }
   const handleStorage = (event: StorageEvent) => {
-    if (event.key !== THEME_STORAGE_KEY && event.key !== null) return
-    applyThemePreference()
-    onChange()
+    if (event.key !== THEME_STORAGE_KEY && event.key !== PALETTE_STORAGE_KEY && event.key !== null) return
+    handleEnvironmentChange()
   }
-  const handleLocalChange = () => onChange()
   if (media) {
-    if (typeof media.addEventListener === 'function') media.addEventListener('change', handleSystemChange)
-    else media.addListener?.(handleSystemChange)
+    if (typeof media.addEventListener === 'function') media.addEventListener('change', handleEnvironmentChange)
+    else media.addListener?.(handleEnvironmentChange)
   }
   window.addEventListener('storage', handleStorage)
-  window.addEventListener(THEME_CHANGE_EVENT, handleLocalChange)
+  window.addEventListener(THEME_CHANGE_EVENT, handleEnvironmentChange)
+  window.addEventListener(PALETTE_CHANGE_EVENT, handleEnvironmentChange)
   return () => {
     if (media) {
-      if (typeof media.removeEventListener === 'function') media.removeEventListener('change', handleSystemChange)
-      else media.removeListener?.(handleSystemChange)
+      if (typeof media.removeEventListener === 'function') media.removeEventListener('change', handleEnvironmentChange)
+      else media.removeListener?.(handleEnvironmentChange)
     }
     window.removeEventListener('storage', handleStorage)
-    window.removeEventListener(THEME_CHANGE_EVENT, handleLocalChange)
+    window.removeEventListener(THEME_CHANGE_EVENT, handleEnvironmentChange)
+    window.removeEventListener(PALETTE_CHANGE_EVENT, handleEnvironmentChange)
   }
 }
 
@@ -109,7 +140,23 @@ export function setThemePreference(preference: ThemePreference) {
   window.dispatchEvent(new Event(THEME_CHANGE_EVENT))
 }
 
+export function setColorPalette(palette: ColorPalette) {
+  if (!hasDom()) return
+  try {
+    window.localStorage.setItem(PALETTE_STORAGE_KEY, palette)
+  } catch {
+    // 无痕/受限环境写入失败时仍立即应用本次选择
+  }
+  applyColorPalette(palette)
+  window.dispatchEvent(new Event(PALETTE_CHANGE_EVENT))
+}
+
 export function useThemePreference(): [ThemePreference, (next: ThemePreference) => void] {
   const preference = useSyncExternalStore(subscribeTheme, readThemePreference, () => DEFAULT_THEME_PREFERENCE)
   return [preference, setThemePreference]
+}
+
+export function useColorPalette(): [ColorPalette, (next: ColorPalette) => void] {
+  const palette = useSyncExternalStore(subscribeTheme, readColorPalette, () => DEFAULT_COLOR_PALETTE)
+  return [palette, setColorPalette]
 }

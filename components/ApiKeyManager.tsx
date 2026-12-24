@@ -218,14 +218,14 @@ export default function ApiKeyManager({ onBack }: Props) {
       </div>
 
       {/* 说明卡片 */}
-      <div className="bg-orange-50 border border-orange-200 rounded-xl p-4 sm:p-5">
+      <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 sm:p-5">
         <div className="flex items-start space-x-3">
           <Shield size={18} className="text-brand-500 mt-0.5 flex-shrink-0" />
           <div className="text-sm text-brand-700">
             <p className="font-medium mb-1">外部集成认证</p>
             <p>
               创建 API Key 后，外部程序（如 iOS 快捷指令、自动化脚本等）可以通过
-              <code className="bg-orange-100 px-1.5 py-0.5 rounded text-xs mx-1">Authorization: Bearer your-api-key</code>
+              <code className="bg-blue-100 px-1.5 py-0.5 rounded text-xs mx-1">Authorization: Bearer your-api-key</code>
               请求头调用本系统的 API 接口。
             </p>
           </div>
@@ -233,7 +233,7 @@ export default function ApiKeyManager({ onBack }: Props) {
       </div>
 
       {/* API 文档链接 */}
-      <div className="bg-white rounded-card p-4 shadow-card border border-orange-50">
+      <div className="bg-white rounded-card p-4 shadow-card border border-blue-50">
         <a
           href="https://github.com/hxhb/baby-feed/blob/master/docs/HTTP_REQUESTS.md"
           target="_blank"
@@ -389,7 +389,7 @@ export default function ApiKeyManager({ onBack }: Props) {
                 <span className="flex-shrink-0 w-2 h-2 rounded-full bg-green-400" />
                 {/* Method badge */}
                 <span className={`flex-shrink-0 text-xs font-mono font-bold px-1.5 py-0.5 rounded ${
-                  log.meta.method === 'GET' ? 'bg-orange-100 text-brand-700' :
+                  log.meta.method === 'GET' ? 'bg-blue-100 text-brand-700' :
                   log.meta.method === 'POST' ? 'bg-green-100 text-green-700' :
                   log.meta.method === 'PUT' ? 'bg-amber-100 text-amber-700' :
                   log.meta.method === 'DELETE' ? 'bg-red-100 text-red-700' :

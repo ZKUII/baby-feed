@@ -73,7 +73,7 @@ export default function SystemVersion({ currentVersion }: Props) {
   }, [checkForUpdates])
 
   return (
-    <div className="bg-white rounded-card p-5 shadow-card border border-orange-50 sm:p-6 lg:p-7">
+    <div className="bg-white rounded-card p-5 shadow-card border border-blue-50 sm:p-6 lg:p-7">
       <h2 className="mb-3 text-lg font-bold text-foreground">系统信息</h2>
       <div className="flex min-w-0 items-center gap-3 border-t border-border-soft pt-4">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-sunken text-foreground-soft" aria-hidden="true">

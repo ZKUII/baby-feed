@@ -1,5 +1,5 @@
 export const CATEGORY_COLORS = {
-  pink:   { border: 'border-brand-500', bg: 'bg-brand-50', text: 'text-brand-700', icon: 'text-brand-500' },
+  pink:   { border: 'border-pink-500', bg: 'bg-pink-50', text: 'text-pink-700', icon: 'text-pink-500' },
   blue:   { border: 'border-brand-500', bg: 'bg-brand-50', text: 'text-brand-700', icon: 'text-brand-500' },
   orange: { border: 'border-orange-500', bg: 'bg-orange-50', text: 'text-orange-700', icon: 'text-orange-500' },
   green:  { border: 'border-green-500', bg: 'bg-green-50', text: 'text-green-700', icon: 'text-green-500' },

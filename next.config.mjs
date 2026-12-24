@@ -14,6 +14,8 @@ const nextConfig = {
   // 禁用内置图片优化（本项目未使用 next/image），避免打包 sharp (~33MB)
   images: {
     unoptimized: true,
+    // /icon.svg 带 ?v= 版本参数用于刷新缓存，需显式允许
+    localPatterns: [{ pathname: '/icon.svg' }, { pathname: '/icon-warm.svg' }],
   },
   // 所有业务接口均为 no-store + 动态渲染，无需 Next.js 数据缓存（默认最多占 50MB）
   cacheMaxMemorySize: 0,

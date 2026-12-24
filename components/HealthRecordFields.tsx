@@ -298,8 +298,8 @@ export default function HealthRecordFields({
                       onClick={() => applyMedicationSuggestion(suggestion)}
                       className={`flex min-h-14 items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
                         isSelected
-                          ? 'border-brand-400 bg-orange-50'
-                          : 'border-border-strong bg-white hover:border-orange-200 hover:bg-orange-50/50'
+                          ? 'border-brand-400 bg-blue-50'
+                          : 'border-border-strong bg-white hover:border-blue-200 hover:bg-blue-50/50'
                       }`}
                     >
                       <Pill size={17} className={isSelected ? 'shrink-0 text-brand-600' : 'shrink-0 text-foreground-subtle'} aria-hidden="true" />

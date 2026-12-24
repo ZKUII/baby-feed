@@ -47,7 +47,7 @@ test('dashboard hero and navbar surfaces use theme-aware tokens', () => {
   const navbar = readFileSync(new URL('../components/Navbar.tsx', import.meta.url), 'utf8')
 
   assert.match(globals, /--surface:\s*#ffffff/)
-  assert.match(globals, /:root\[data-theme="dark"\][\s\S]*--surface:\s*#241d18/)
+  assert.match(globals, /:root\[data-theme="dark"\][\s\S]*--surface:\s*#111c2e/)
   assert.match(dashboard, /dashboard-hero/)
   assert.doesNotMatch(dashboard, /from-\[#/)
   assert.match(navbar, /bg-\[color:var\(--surface-glass\)\]/)
@@ -74,9 +74,9 @@ test('opacity modifiers are not applied to semantic color tokens', () => {
   assert.deepEqual(offenders, [], `Semantic color tokens with opacity modifiers emit no CSS; use a dedicated token:\n${offenders.join('\n')}`)
 })
 
-test('no cold slate/gray accents remain outside intentional dark overlays', () => {
+test('no warm stone accents remain in the blue-pink theme', () => {
   const offenders = []
-  const pattern = /\b(?:text|border|ring|divide|from|via|to)-(?:slate|gray|zinc|neutral)-\d{2,3}\b/
+  const pattern = /\b(?:bg|text|border|ring|divide|from|via|to)-(?:stone)-\d{2,3}\b/
 
   for (const dir of SCAN_DIRS) {
     for (const file of walk(new URL(`${dir}/`, ROOT).pathname)) {
@@ -88,5 +88,5 @@ test('no cold slate/gray accents remain outside intentional dark overlays', () =
     }
   }
 
-  assert.deepEqual(offenders, [], `Use warm theme tokens instead of cold neutrals:\n${offenders.join('\n')}`)
+  assert.deepEqual(offenders, [], `Use cool slate neutrals instead of warm stone accents:\n${offenders.join('\n')}`)
 })

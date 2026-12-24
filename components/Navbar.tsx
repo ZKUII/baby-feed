@@ -82,13 +82,14 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="hidden md:block sticky top-[env(safe-area-inset-top,0px)] z-50 border-b border-orange-100/90 bg-[color:var(--surface-glass)] backdrop-blur-md shadow-card">
+      <nav className="hidden md:block sticky top-[env(safe-area-inset-top,0px)] z-50 border-b border-blue-100/90 bg-[color:var(--surface-glass)] backdrop-blur-md shadow-card">
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex justify-between h-14">
             <div className="flex items-center">
               <Link href="/" className="flex items-center space-x-2">
-                <Image src="/icon.svg" alt="" width={28} height={28} priority />
-                <span className="font-bold text-xl tracking-tight text-stone-800">Baby Feed</span>
+                <Image className="palette-icon-cool" src="/icon.svg?v=10" alt="" width={28} height={28} priority />
+                <Image className="palette-icon-warm" src="/icon-warm.svg?v=1" alt="" width={28} height={28} priority />
+                <span className="font-bold text-xl tracking-tight text-slate-800">Baby Feed</span>
               </Link>
             </div>
 
@@ -126,7 +127,7 @@ export default function Navbar() {
                     className={`flex items-center space-x-1.5 px-3.5 py-2 rounded-xl transition ${
                       isActive
                         ? 'bg-brand-50 text-brand-600 font-semibold shadow-pressed'
-                        : 'text-stone-600 hover:bg-orange-50/70 hover:text-stone-900'
+                        : 'text-slate-600 hover:bg-blue-50/70 hover:text-slate-900'
                     }`}
                   >
                     <Icon size={18} />
@@ -137,7 +138,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="flex items-center space-x-1 px-3.5 py-2 rounded-xl text-stone-500 hover:bg-orange-50/70 hover:text-stone-800 transition"
+                className="flex items-center space-x-1 px-3.5 py-2 rounded-xl text-slate-500 hover:bg-blue-50/70 hover:text-slate-800 transition"
               >
                 <LogOut size={18} />
                 <span className="text-sm font-medium">退出</span>
@@ -147,7 +148,7 @@ export default function Navbar() {
         </div>
       </nav>
 
-      <nav data-mobile-bottom-navigation className="md:hidden fixed inset-x-0 bottom-0 z-50 rounded-t-[28px] border-t border-orange-100/90 bg-[color:var(--surface-glass)] backdrop-blur-xl shadow-nav">
+      <nav data-mobile-bottom-navigation className="md:hidden fixed inset-x-0 bottom-0 z-50 rounded-t-[28px] border-t border-blue-100/90 bg-[color:var(--surface-glass)] backdrop-blur-xl shadow-nav">
         <div className="mx-auto flex max-w-md items-end justify-between gap-1 px-2 pt-2 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))]">
           {navItems.map((item) => {
             const Icon = item.icon
@@ -168,7 +169,7 @@ export default function Navbar() {
                   <div className="mobile-touch-target -mt-5 flex h-[52px] w-[52px] items-center justify-center rounded-full gradient-primary shadow-elevated ring-4 ring-surface transition-transform active:scale-95">
                     <Icon size={24} className="text-white" />
                   </div>
-                  <span className={`mt-1 text-[11px] font-semibold ${isActive ? 'text-brand-600' : 'text-stone-400'}`}>
+                  <span className={`mt-1 text-[11px] font-semibold ${isActive ? 'text-brand-600' : 'text-slate-400'}`}>
                     {item.label}
                   </span>
                 </button>
@@ -187,7 +188,7 @@ export default function Navbar() {
                 className={`mobile-touch-target flex min-h-[4.25rem] min-w-[4.5rem] flex-1 flex-col items-center justify-center rounded-2xl px-2 py-2 transition active:scale-95 ${
                   isActive
                     ? 'text-brand-600'
-                    : 'text-stone-400'
+                    : 'text-slate-400'
                 }`}
               >
                 <div className={`flex h-[30px] w-[44px] items-center justify-center rounded-[15px] ${

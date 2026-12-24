@@ -204,7 +204,7 @@ export default function QuickRecordSettings({ onBack }: Props) {
         </div>
       ) : null}
 
-      <section className="overflow-hidden rounded-card border border-orange-50 bg-white shadow-card" aria-labelledby="enabled-quick-records">
+      <section className="overflow-hidden rounded-card border border-blue-50 bg-white shadow-card" aria-labelledby="enabled-quick-records">
         <div className="flex items-center justify-between border-b border-border-soft px-4 py-3">
           <h2 id="enabled-quick-records" className="text-base font-bold text-foreground">首页快捷记录</h2>
           <span className="text-sm tabular-nums text-foreground-muted">{keys.length} 项</span>
@@ -218,7 +218,7 @@ export default function QuickRecordSettings({ onBack }: Props) {
               <div
                 key={key}
                 data-quick-record-key={key}
-                className={`flex min-h-[64px] items-center gap-3 px-4 py-2.5 transition-[background-color,box-shadow] ${draggingKey === key ? 'relative z-10 bg-orange-50 shadow-sm' : 'bg-white'}`}
+                className={`flex min-h-[64px] items-center gap-3 px-4 py-2.5 transition-[background-color,box-shadow] ${draggingKey === key ? 'relative z-10 bg-blue-50 shadow-sm' : 'bg-white'}`}
               >
                 <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${tone.soft}`}>
                   <Icon size={18} className={tone.icon} />
@@ -235,7 +235,7 @@ export default function QuickRecordSettings({ onBack }: Props) {
                   aria-label={`拖动调整${item.label}顺序`}
                   aria-grabbed={draggingKey === key}
                   title="拖动调整顺序"
-                  className={`mobile-touch-target flex shrink-0 touch-none items-center justify-center rounded-lg text-foreground-subtle transition hover:bg-surface-sunken hover:text-foreground-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${draggingKey === key ? 'cursor-grabbing bg-orange-100 text-brand-600' : 'cursor-grab'}`}
+                  className={`mobile-touch-target flex shrink-0 touch-none items-center justify-center rounded-lg text-foreground-subtle transition hover:bg-surface-sunken hover:text-foreground-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${draggingKey === key ? 'cursor-grabbing bg-blue-100 text-brand-600' : 'cursor-grab'}`}
                 >
                   <GripVertical size={20} />
                 </button>
@@ -246,7 +246,7 @@ export default function QuickRecordSettings({ onBack }: Props) {
         <div className="sr-only" aria-live="polite" aria-atomic="true">{sortAnnouncement}</div>
       </section>
 
-      <section className="rounded-card border border-orange-50 bg-white p-4 shadow-card" aria-labelledby="available-quick-records">
+      <section className="rounded-card border border-blue-50 bg-white p-4 shadow-card" aria-labelledby="available-quick-records">
         <h2 id="available-quick-records" className="text-base font-bold text-foreground">全部项目</h2>
         <div className="mt-4 space-y-5">
           {sections.map(section => (

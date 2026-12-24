@@ -193,7 +193,7 @@ export default function NightSleepTrendCard({
       : undefined
 
   return (
-    <div className="min-w-0 rounded-card border border-orange-100/90 bg-surface p-3 shadow-card sm:p-3.5">
+    <div className="min-w-0 rounded-card border border-blue-100/90 bg-surface p-3 shadow-card sm:p-3.5">
       <div className="flex items-center gap-1.5">
         <Moon size={14} className="shrink-0 text-plum-600" aria-hidden="true" />
         <p className="text-sm font-semibold text-foreground">夜睡分布</p>

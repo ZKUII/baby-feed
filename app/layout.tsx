@@ -23,8 +23,8 @@ const geistMono = localFont({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fffbf5" },
-    { media: "(prefers-color-scheme: dark)", color: "#1a1512" },
+    { media: "(prefers-color-scheme: light)", color: "#f0f9ff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1220" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -37,10 +37,10 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
   icons: {
     icon: [
-      { url: "/icon.svg?v=9", type: "image/svg+xml" },
-      { url: "/favicon.ico?v=9", sizes: "any" },
+      { url: "/icon.svg?v=10", type: "image/svg+xml" },
+      { url: "/favicon.ico?v=10", sizes: "any" },
     ],
-    apple: "/apple-icon.png?v=9",
+    apple: "/apple-icon.png?v=10",
   },
   appleWebApp: {
     capable: true,
@@ -82,7 +82,8 @@ export default async function RootLayout({
         {/* Browser splash; installed PWAs use the platform launch screen only. */}
         <div id="splash" className="splash-screen" suppressHydrationWarning>
           <div className="splash-brand">
-            <Image className="splash-mark" src="/icon.svg" alt="" width={76} height={76} priority />
+            <Image className="splash-mark palette-icon-cool" src="/icon.svg?v=10" alt="" width={76} height={76} priority />
+            <Image className="splash-mark palette-icon-warm" src="/icon-warm.svg?v=1" alt="" width={76} height={76} priority />
             <p className="splash-name">Baby Feed</p>
           </div>
           <span className="splash-progress" aria-hidden="true" />

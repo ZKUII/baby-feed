@@ -26,7 +26,7 @@ export default function RecordActionBar({
   onCancel,
 }: Props) {
   const wrapperClassName = mode === 'create'
-    ? 'sticky bottom-0 z-10 rounded-card border border-orange-50 bg-white/95 p-3 shadow-nav backdrop-blur sm:bottom-4 sm:p-3.5 sm:shadow-sm'
+    ? 'sticky bottom-0 z-10 rounded-card border border-blue-50 bg-white/95 p-3 shadow-nav backdrop-blur sm:bottom-4 sm:p-3.5 sm:shadow-sm'
     : 'sticky bottom-0 -mx-4 border-t border-border-soft bg-white/95 px-4 pt-3 backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0'
 
   return (

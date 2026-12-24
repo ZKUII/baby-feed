@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
-import { applyThemePreference, subscribeTheme } from '@/lib/theme-client'
+import { applyAllThemeSettings, subscribeTheme } from '@/lib/theme-client'
 
 /**
  * 全局主题同步：首屏后校正一次 theme-color，并持续跟随系统外观/其他标签页的偏好变化。
@@ -9,7 +9,7 @@ import { applyThemePreference, subscribeTheme } from '@/lib/theme-client'
  */
 export default function ThemeSync() {
   useEffect(() => {
-    applyThemePreference()
+    applyAllThemeSettings()
     return subscribeTheme(() => {})
   }, [])
   return null

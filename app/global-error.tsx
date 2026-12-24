@@ -2,23 +2,23 @@
 
 const styles = `
   :root {
-    --ge-bg: #fffbf5;
+    --ge-bg: #f0f9ff;
     --ge-surface: #ffffff;
-    --ge-fg: #33261e;
-    --ge-muted: #7a6659;
-    --ge-brand: #f27457;
+    --ge-fg: #0f172a;
+    --ge-muted: #64748b;
+    --ge-brand: #3b82f6;
     --ge-brand-fg: #ffffff;
-    --ge-border: #e7d8ca;
+    --ge-border: #bfdbfe;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --ge-bg: #1a1512;
-      --ge-surface: #241d18;
-      --ge-fg: #f5ece4;
-      --ge-muted: #c9b7a7;
-      --ge-brand: #f27457;
-      --ge-brand-fg: #2a1f1a;
-      --ge-border: #4b3d33;
+      --ge-bg: #0b1220;
+      --ge-surface: #111c2e;
+      --ge-fg: #e2e8f0;
+      --ge-muted: #94a3b8;
+      --ge-brand: #60a5fa;
+      --ge-brand-fg: #0b1220;
+      --ge-border: #2b4166;
     }
   }
   html, body {

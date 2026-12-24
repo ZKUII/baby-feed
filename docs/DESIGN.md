@@ -9,8 +9,8 @@
 | 维度 | 决策 |
 |------|------|
 | **整体风格** | 温馨、柔和、可爱，但不幼稚；信息密度优先 |
-| **色调基底** | 暖米白背景 + 珊瑚红主色 + 陶土/鼠尾草/梅紫三类记录色 |
-| **明暗模式** | 亮色「暖米白」与暗色「暖夜」两套令牌，跟随 `prefers-color-scheme` |
+| **色调基底** | 清透蓝白背景 + 蓝粉渐变主色（`#3b82f6 → #f472b6`）+ 蓝/粉/紫/琥珀记录色 |
+| **主题模式** | 两套配色「蓝粉」/「暖色」× 浅色/暗色/跟随系统，分别由 `html[data-palette]` 与 `html[data-theme]` 驱动并持久化 |
 | **目标平台** | 移动端优先（375px+），桌面端自适应；可安装 PWA |
 | **信息表达** | 数字优先、单位紧跟、同类指标横向对齐；每个数字都要能追溯到口径 |
 
@@ -28,16 +28,16 @@
 
 | Token | 色值 | 用途 |
 |---|---|---|
-| `--background` | `#fffbf5` | 页面底色 |
+| `--background` | `#f0f9ff` | 页面底色 |
 | `--surface` | `#ffffff` | 卡片表面 |
-| `--surface-muted` | `#fdf6ee` | 次级容器、输入框 |
-| `--surface-sunken` | `#f7ece1` | 内嵌区块、图表底 |
-| `--border-soft` | `#f0e0d2` | 卡片描边 |
-| `--border-strong` | `#e7d8ca` | 分隔线与强调描边 |
-| `--foreground` | `#33261e` | 主文字 |
-| `--foreground-muted` | `#7a6659` | 次级文字、说明 |
-| `--foreground-subtle` | `#94806f` | 辅助文字、占位符 |
-| `--brand` | `#f27457` | 主操作、FAB、进度 |
+| `--surface-muted` | `#f8fbff` | 次级容器、输入框 |
+| `--surface-sunken` | `#eaf5ff` | 内嵌区块、图表底 |
+| `--border-soft` | `#dbeafe` | 卡片描边 |
+| `--border-strong` | `#bfdbfe` | 分隔线与强调描边 |
+| `--foreground` | `#0f172a` | 主文字 |
+| `--foreground-muted` | `#64748b` | 次级文字、说明 |
+| `--foreground-subtle` | `#94a3b8` | 辅助文字、占位符 |
+| `--brand` | `#3b82f6` | 主操作、FAB、进度 |
 | `--surface-glass` | `rgba(255,255,255,0.86)` | 导航栏毛玻璃 |
 
 Tailwind 侧对应 `bg-surface`、`text-foreground-muted`、`border-border-soft` 等语义类，不直接写 `bg-white`。
@@ -46,9 +46,9 @@ Tailwind 侧对应 `bg-surface`、`text-foreground-muted`、`border-border-soft`
 
 | 类型 | 色值 | 令牌 |
 |---|---|---|
-| 亲喂母乳 | `#e0705f` | `accent.breast` |
-| 瓶喂母乳 / 奶粉 | `#c08552` | `accent.bottle` / `accent.formula` |
-| 睡眠 | `#8f6f9d` | `accent.sleep` / `plum-500` |
+| 亲喂母乳 | `#ec4899` | `accent.breast` |
+| 瓶喂母乳 / 奶粉 | `#6366f1` / `#3b82f6` | `accent.bottle` / `accent.formula` |
+| 睡眠 | `#8b5cf6` | `accent.sleep` / `plum-500` |
 | 尿布 | `#f59e0b` | `accent.diaper` |
 | AD / 维生素 D | `#f97316` | `accent.ad` |
 | 健康 / 体重 | `#10b981` | `accent.health` |
@@ -60,16 +60,16 @@ Tailwind 侧对应 `bg-surface`、`text-foreground-muted`、`border-border-soft`
 
 | Token | 亮色 | 暗色 | 用途 |
 |---|---|---|---|
-| `--night-sleep-before` | `#745a82` | `#b296bd` | 0 点前条形 |
-| `--night-sleep-after` | `#c9b0d2` | `#7d6389` | 0 点后条形 |
-| `--night-sleep-track` | `#f7f2f7` | `#2f2525` | 未睡时段轨道 |
-| `--night-sleep-midnight` | `#8f6f9d` | `#c9b0d2` | 0 点刻度线 |
+| `--night-sleep-before` | `#6366f1` | `#a5b4fc` | 0 点前条形 |
+| `--night-sleep-after` | `#c4b5fd` | `#6d5bd0` | 0 点后条形 |
+| `--night-sleep-track` | `#f5f3ff` | `#221f3a` | 未睡时段轨道 |
+| `--night-sleep-midnight` | `#8b5cf6` | `#c4b5fd` | 0 点刻度线 |
 
 ### 暗色模式
 
-- 通过 `@media (prefers-color-scheme: dark)` 覆盖同名令牌，组件代码不需要分支。
+- 通过 `html[data-theme="dark"]` 覆盖同名令牌（由头部内联脚本和 `lib/theme-client.ts` 根据手动选择或系统外观解析），组件代码不需要分支；小程序构建时会把暗色块转回 `prefers-color-scheme` 媒体查询。
 - 组件里仍在使用的中性色/彩色 Tailwind 类，由 `node scripts/generate-dark-bridge.mjs` 生成桥接规则写入 `globals.css` 的 `DARK-BRIDGE` 区块；新增颜色类后要重新生成，否则夜间会糊成一片。
-- 浏览器主题色由 `app/layout.tsx` 的 `viewport.themeColor` 按亮/暗分别给出 `#fffbf5` / `#1a1512`。
+- 浏览器主题色由 `app/layout.tsx` 的 `viewport.themeColor` 按亮/暗分别给出 `#f0f9ff` / `#0b1220`，并随手动主题切换同步 `meta theme-color`。
 
 ---
 
@@ -89,10 +89,10 @@ Tailwind 侧对应 `bg-surface`、`text-foreground-muted`、`border-border-soft`
 | `rounded-card` | 22px | 卡片 |
 | `rounded-button` | 16px | 按钮、输入框 |
 | `rounded-element` | 12px | 标签、图标底、内嵌块 |
-| `shadow-card` | `0 2px 14px rgba(176,114,72,0.08)` | 普通卡片 |
-| `shadow-elevated` | `0 6px 20px rgba(242,116,87,0.28)` | FAB、弹窗、主按钮 |
-| `shadow-pressed` | `0 1px 4px rgba(176,114,72,0.12)` | 按下态 |
-| `shadow-nav` | `0 -4px 22px rgba(130,82,50,0.08)` | 底部导航 |
+| `shadow-card` | `0 2px 14px rgba(59,130,246,0.08)` | 普通卡片 |
+| `shadow-elevated` | `0 6px 20px rgba(59,130,246,0.28)` | FAB、弹窗、主按钮 |
+| `shadow-pressed` | `0 1px 4px rgba(59,130,246,0.12)` | 按下态 |
+| `shadow-nav` | `0 -4px 22px rgba(15,23,42,0.08)` | 底部导航 |
 
 间距以 4px 为基准；卡片内边距移动端 `p-3`、桌面 `p-3.5`，卡片间距 `gap-2`~`gap-3`。
 

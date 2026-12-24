@@ -31,6 +31,7 @@ import {
   Sun,
   Moon,
   Monitor,
+  Palette,
 } from 'lucide-react'
 import AdaptiveDialog from '@/components/AdaptiveDialog'
 import AccountDangerZone from '@/components/AccountDangerZone'
@@ -39,8 +40,8 @@ import SystemVersion from '@/components/SystemVersion'
 import { clearPrivateClientState } from '@/lib/client-cache'
 import { currentBaby } from '@/lib/family'
 import { webFamily } from '@/lib/web-family-client'
-import { useThemePreference } from '@/lib/theme-client'
-import { nextThemePreference, type ThemePreference } from '@/lib/theme'
+import { useColorPalette, useThemePreference } from '@/lib/theme-client'
+import { COLOR_PALETTE_LABELS, nextColorPalette, nextThemePreference, type ThemePreference } from '@/lib/theme'
 
 interface BabyInfo {
   id: string
@@ -83,6 +84,7 @@ export default function SettingsComponent({ userName, userEmail, currentVersion,
   )
   const { copyToClipboard } = useCopyToast()
   const [themePreference, setThemePreference] = useThemePreference()
+  const [colorPalette, setColorPalette] = useColorPalette()
   const ActiveThemeIcon = themeMeta[themePreference].icon
   
   // 宝宝表单
@@ -321,18 +323,29 @@ export default function SettingsComponent({ userName, userEmail, currentVersion,
   return (
     <div className="max-w-4xl mx-auto space-y-4 px-3 pb-[calc(6rem+env(safe-area-inset-bottom,0px))] pt-4 sm:space-y-5 sm:px-4 md:pb-4">
       {/* 用户信息卡片 */}
-      <div className="bg-white rounded-card p-5 shadow-card border border-orange-50 sm:p-6 lg:p-7">
+      <div className="bg-white rounded-card p-5 shadow-card border border-border-soft sm:p-6 lg:p-7">
         <div className="mb-4 flex items-center justify-between gap-2">
           <h2 className="text-lg font-bold text-foreground">账户信息</h2>
-          <button
-            type="button"
-            onClick={() => setThemePreference(nextThemePreference(themePreference))}
-            title={`外观主题：${themeMeta[themePreference].label}（点击切换）`}
-            aria-label={`外观主题：${themeMeta[themePreference].label}，点击切换`}
-            className="mobile-touch-target inline-flex shrink-0 items-center justify-center rounded-button bg-surface-muted p-2.5 text-foreground-muted transition hover:bg-surface-sunken focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
-          >
-            <ActiveThemeIcon size={18} />
-          </button>
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setColorPalette(nextColorPalette(colorPalette))}
+              title={`配色主题：${COLOR_PALETTE_LABELS[colorPalette]}（点击切换）`}
+              aria-label={`配色主题：${COLOR_PALETTE_LABELS[colorPalette]}，点击切换`}
+              className="mobile-touch-target inline-flex shrink-0 items-center justify-center rounded-button bg-surface-muted p-2.5 text-foreground-muted transition hover:bg-surface-sunken focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+            >
+              <Palette size={18} />
+            </button>
+            <button
+              type="button"
+              onClick={() => setThemePreference(nextThemePreference(themePreference))}
+              title={`外观主题：${themeMeta[themePreference].label}（点击切换）`}
+              aria-label={`外观主题：${themeMeta[themePreference].label}，点击切换`}
+              className="mobile-touch-target inline-flex shrink-0 items-center justify-center rounded-button bg-surface-muted p-2.5 text-foreground-muted transition hover:bg-surface-sunken focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+            >
+              <ActiveThemeIcon size={18} />
+            </button>
+          </div>
         </div>
         <div className="flex items-center space-x-4 mb-4">
           <div className="w-14 h-14 bg-gradient-to-br from-brand-400 to-brand-600 rounded-full flex items-center justify-center text-white text-xl font-bold">
@@ -387,7 +400,7 @@ export default function SettingsComponent({ userName, userEmail, currentVersion,
             className="mobile-touch-target w-full flex items-center justify-between rounded-xl px-2 py-3 text-left transition group hover:bg-surface-muted"
           >
             <div className="flex items-center space-x-3">
-              <LayoutGrid size={18} className="text-foreground-subtle group-hover:text-emerald-500 transition" />
+              <LayoutGrid size={18} className="text-emerald-500 group-hover:text-emerald-600 transition" />
               <span className="text-foreground-soft">快捷记录管理</span>
             </div>
             <span className="text-foreground-subtle text-sm">›</span>
@@ -398,7 +411,7 @@ export default function SettingsComponent({ userName, userEmail, currentVersion,
             className="mobile-touch-target w-full flex items-center justify-between rounded-xl px-2 py-3 text-left transition group hover:bg-surface-muted"
           >
             <div className="flex items-center space-x-3">
-              <Rss size={18} className="text-foreground-subtle group-hover:text-orange-500 transition" />
+              <Rss size={18} className="text-orange-500 group-hover:text-orange-600 transition" />
               <span className="text-foreground-soft">宝宝日报 RSS</span>
             </div>
             <span className="text-foreground-subtle text-sm">›</span>
@@ -409,7 +422,7 @@ export default function SettingsComponent({ userName, userEmail, currentVersion,
             className="mobile-touch-target w-full flex items-center justify-between rounded-xl px-2 py-3 text-left transition group hover:bg-surface-muted"
           >
             <div className="flex items-center space-x-3">
-              <Key size={18} className="text-foreground-subtle group-hover:text-brand-500 transition" />
+              <Key size={18} className="text-brand-500 group-hover:text-brand-600 transition" />
               <span className="text-foreground-soft">API Key 管理</span>
             </div>
             <span className="text-foreground-subtle text-sm">›</span>
@@ -420,7 +433,7 @@ export default function SettingsComponent({ userName, userEmail, currentVersion,
             className="mobile-touch-target w-full flex items-center justify-between rounded-xl px-2 py-3 text-left transition group hover:bg-surface-muted"
           >
             <div className="flex items-center space-x-3">
-              <Webhook size={18} className="text-foreground-subtle group-hover:text-brand-500 transition" />
+              <Webhook size={18} className="text-clay-500 group-hover:text-clay-600 transition" />
               <span className="text-foreground-soft">Webhook 管理</span>
             </div>
             <span className="text-foreground-subtle text-sm">›</span>
@@ -431,7 +444,7 @@ export default function SettingsComponent({ userName, userEmail, currentVersion,
             className="mobile-touch-target w-full flex items-center justify-between rounded-xl px-2 py-3 text-left transition group hover:bg-surface-muted"
           >
             <div className="flex items-center space-x-3">
-              <Bell size={18} className="text-foreground-subtle group-hover:text-brand-500 transition" />
+              <Bell size={18} className="text-amber-500 group-hover:text-amber-600 transition" />
               <span className="text-foreground-soft">提醒管理</span>
             </div>
             <span className="text-foreground-subtle text-sm">›</span>
@@ -443,7 +456,7 @@ export default function SettingsComponent({ userName, userEmail, currentVersion,
               className="mobile-touch-target w-full flex items-center justify-between rounded-xl px-2 py-3 text-left transition group hover:bg-surface-muted"
             >
               <div className="flex items-center space-x-3">
-                <UserCog size={18} className="text-foreground-subtle group-hover:text-plum-500 transition" />
+                <UserCog size={18} className="text-plum-500 group-hover:text-plum-600 transition" />
                 <span className="text-foreground-soft">站点管理</span>
               </div>
               <span className="text-foreground-subtle text-sm">›</span>
@@ -455,7 +468,7 @@ export default function SettingsComponent({ userName, userEmail, currentVersion,
             className="mobile-touch-target w-full flex items-center justify-between rounded-xl px-2 py-3 text-left transition group hover:bg-surface-muted"
           >
             <div className="flex items-center space-x-3">
-              <LogOut size={18} className="text-foreground-subtle group-hover:text-orange-500 transition" />
+              <LogOut size={18} className="text-red-500 group-hover:text-red-600 transition" />
               <span className="text-foreground-soft">退出登录</span>
             </div>
             <span className="text-foreground-subtle text-sm">›</span>
@@ -464,7 +477,7 @@ export default function SettingsComponent({ userName, userEmail, currentVersion,
       </div>
 
       {/* 宝宝管理 */}
-      <div className="bg-white rounded-card p-5 shadow-card border border-orange-50 sm:p-6 lg:p-7">
+      <div className="bg-white rounded-card p-5 shadow-card border border-border-soft sm:p-6 lg:p-7">
         <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="text-lg font-bold text-foreground">宝宝管理</h2>
           <button
@@ -472,7 +485,7 @@ export default function SettingsComponent({ userName, userEmail, currentVersion,
               setEditingBaby(null)
               setActiveModal('addBaby')
             }}
-            className="mobile-touch-target inline-flex w-full items-center justify-center rounded-xl bg-orange-50 px-3 py-2 text-sm font-semibold text-brand-700 transition hover:bg-orange-100 sm:w-auto"
+            className="mobile-touch-target inline-flex w-full items-center justify-center rounded-xl bg-brand-50 px-3 py-2 text-sm font-semibold text-brand-700 transition hover:bg-brand-100 sm:w-auto"
           >
             <PlusCircle size={16} className="mr-1.5" />
             添加宝宝
@@ -489,7 +502,7 @@ export default function SettingsComponent({ userName, userEmail, currentVersion,
             {babies.map(baby => (
               <div
                 key={baby.id}
-                className={`rounded-xl border px-3 py-2.5 shadow-sm ${currentActiveBabyId === baby.id ? 'border-brand-300 bg-orange-50/50 shadow-brand-100' : 'border-border-strong bg-surface-muted shadow-card'}`}
+                className={`rounded-xl border px-3 py-2.5 shadow-sm ${currentActiveBabyId === baby.id ? 'border-brand-300 bg-brand-50/50 shadow-brand-100' : 'border-border-strong bg-surface-muted shadow-card'}`}
               >
                 <div className="flex items-start gap-3">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-100 to-plum-100">
@@ -498,7 +511,7 @@ export default function SettingsComponent({ userName, userEmail, currentVersion,
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <p className="text-sm font-semibold text-foreground break-words">{baby.name}</p>
-                      <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${baby.gender === 'MALE' ? 'bg-orange-100 text-brand-700' : 'bg-pink-100 text-pink-700'}`}>
+                      <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${baby.gender === 'MALE' ? 'bg-brand-100 text-brand-700' : 'bg-pink-100 text-pink-700'}`}>
                         {baby.gender === 'MALE' ? '男宝' : '女宝'}
                       </span>
                       {currentActiveBabyId === baby.id && (
@@ -528,7 +541,7 @@ export default function SettingsComponent({ userName, userEmail, currentVersion,
                           {currentActiveBabyId !== baby.id && (
                             <button
                               onClick={() => handleSetActiveBaby(baby.id)}
-                              className="flex w-full items-center gap-2 px-3 py-2 text-sm text-brand-600 hover:bg-orange-50 transition"
+                              className="flex w-full items-center gap-2 px-3 py-2 text-sm text-brand-600 hover:bg-brand-50 transition"
                             >
                               <Check size={14} />
                               设为活动
@@ -586,7 +599,7 @@ export default function SettingsComponent({ userName, userEmail, currentVersion,
           zIndexClassName="z-50"
         >
           <header className="flex min-h-16 items-center gap-3 border-b border-border-strong px-4 sm:px-5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-orange-50 text-brand-600" aria-hidden="true">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600" aria-hidden="true">
               <Baby size={20} />
             </div>
             <div className="min-w-0 flex-1">

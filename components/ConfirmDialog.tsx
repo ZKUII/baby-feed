@@ -45,7 +45,7 @@ export default function ConfirmDialog({
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 px-4" onClick={() => !loading && onCancel()}>
       <div
         aria-busy={loading}
-        className="bg-white rounded-card p-5 sm:p-6 max-w-sm w-full shadow-elevated border border-orange-50"
+        className="bg-white rounded-card p-5 sm:p-6 max-w-sm w-full shadow-elevated border border-blue-50"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start gap-3 mb-4">

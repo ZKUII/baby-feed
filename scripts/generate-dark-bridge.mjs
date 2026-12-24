@@ -22,8 +22,9 @@ const DRY = process.argv.includes('--dry')
 
 const NEUTRAL = new Set(['stone', 'gray', 'slate', 'zinc', 'neutral'])
 const FAMILY = {
-  brand: { base: '#f27457', light: '#f9a68f' },
-  clay: { base: '#c08552', light: '#dcb18c' },
+  brand: { base: '#3b82f6', light: '#93c5fd' },
+  blue: { base: '#3b82f6', light: '#93c5fd' },
+  clay: { base: '#6366f1', light: '#a5b4fc' },
   sage: { base: '#6b9a7c', light: '#a6c9b3' },
   plum: { base: '#8f6f9d', light: '#c9b0d2' },
   orange: { base: '#f97316', light: '#fdba74' },
@@ -45,7 +46,7 @@ const FAMILY = {
   lime: { base: '#84cc16', light: '#bef264' },
 }
 
-const DARK_SURFACE = '#241d18'
+const DARK_SURFACE = '#111c2e'
 
 const NEUTRAL_TOKEN = {
   bg: {
@@ -183,7 +184,57 @@ for (const file of files) {
 
 const escapeClass = (cls) => cls.replace(/[:/[\].%()+]/g, (ch) => '\\' + ch)
 
-const buildRule = (token) => {
+const WARM_DARK_SURFACE = '#241d18'
+const WARM_FAMILY = {
+  ...FAMILY,
+  brand: { base: '#f27457', light: '#f9a68f' },
+  blue: { base: '#f97316', light: '#fdba74' },
+  clay: { base: '#c08552', light: '#dcb18c' },
+}
+const WARM_LIGHT_PALETTES = {
+  brand: {
+    50: '#fff5ef', 100: '#ffe7da', 200: '#ffcab0', 300: '#f9a68f', 400: '#f5876b',
+    500: '#f27457', 600: '#de5b3f', 700: '#bd472e', 800: '#953722', 900: '#7c2d12',
+  },
+  blue: {
+    50: '#fff7ed', 100: '#ffedd5', 200: '#fed7aa', 300: '#fdba74', 400: '#fb923c',
+    500: '#f97316', 600: '#ea580c', 700: '#c2410c', 800: '#9a3412', 900: '#7c2d12',
+  },
+  clay: {
+    50: '#fbf4ea', 100: '#f6e6d3', 200: '#ecd0b4', 300: '#dcb18c', 400: '#cd9a6f',
+    500: '#c08552', 600: '#a86c3f', 700: '#8a5a2b', 800: '#6e4622', 900: '#55361b',
+  },
+  slate: {
+    50: '#fafaf9', 100: '#f5f5f4', 200: '#e7e5e4', 300: '#d6d3d1', 400: '#a8a29e',
+    500: '#78716c', 600: '#57534e', 700: '#44403c', 800: '#292524', 900: '#1c1917', 950: '#0c0a09',
+  },
+}
+
+const SUPPORTED_VARIANTS = new Set(['hover', 'focus', 'focus-visible', 'focus-within', 'active', 'disabled', 'placeholder', 'group-hover'])
+const SUPPORTED_PSEUDO = {
+  hover: ':hover', focus: ':focus', 'focus-visible': ':focus-visible', 'focus-within': ':focus-within',
+  active: ':active', disabled: ':disabled', placeholder: '::placeholder',
+}
+
+function parseVariants(variant) {
+  const parts = (variant || '').split(':').filter(Boolean)
+  if (parts.some((part) => !SUPPORTED_VARIANTS.has(part))) return null
+  let prefix = ''
+  let suffix = ''
+  for (const part of parts) {
+    if (part === 'group-hover') prefix += '.group:hover '
+    else suffix += SUPPORTED_PSEUDO[part]
+  }
+  return { prefix, suffix }
+}
+
+function selectorFor(scope, token, variants) {
+  let selector = scope + ' ' + variants.prefix + '.' + escapeClass(token.raw) + variants.suffix
+  if (token.raw.includes('divide-')) selector += ' > :not([hidden]) ~ :not([hidden])'
+  return selector
+}
+
+const buildBody = (token, families, darkSurface) => {
   const util = token.util
   const family = token.family
   const shade = token.shade
@@ -199,7 +250,7 @@ const buildRule = (token) => {
     const tokenName = WHITE_TOKEN[util]
     if (!tokenName) return null
     const value = alpha !== null ? tokenWithAlpha(tokenName, alpha) : 'var(' + tokenName + ')'
-    return { selector: '.' + escapeClass(token.raw), body: prop + ': ' + value + ';' }
+    return prop + ': ' + value + ';'
   }
 
   if (isNeutral) {
@@ -209,11 +260,11 @@ const buildRule = (token) => {
     const tokenName = map[shade]
     if (!tokenName) return null
     const value = alpha !== null ? tokenWithAlpha(tokenName, alpha) : 'var(' + tokenName + ')'
-    return { selector: '.' + escapeClass(token.raw), body: prop + ': ' + value + ';' }
+    return prop + ': ' + value + ';'
   }
 
-  const fam = FAMILY[family]
-  const selector = '.' + escapeClass(token.raw)
+  const fam = families[family]
+  if (!fam) return null
 
   if (util === 'text') {
     if (shade === null) return null
@@ -221,7 +272,7 @@ const buildRule = (token) => {
     if (shade >= TEXT_LIGHTEN_MIN) value = fam.light
     else if (TEXT_MIX[shade] !== undefined) value = mixHex(fam.base, fam.light, TEXT_MIX[shade])
     else return null
-    return { selector, body: prop + ': ' + (alpha !== null ? withAlpha(value, alpha) : value) + ';' }
+    return prop + ': ' + (alpha !== null ? withAlpha(value, alpha) : value) + ';'
   }
 
   const isStrokeUtil = util === 'border' || util === 'ring' || util === 'divide' || util === 'stroke'
@@ -229,62 +280,102 @@ const buildRule = (token) => {
   if (isStrokeUtil && shade !== null) {
     if (shade >= STROKE_MIX_MIN) {
       const value = mixHex(fam.base, fam.light, STROKE_MIX)
-      return { selector, body: prop + ': ' + (alpha !== null ? withAlpha(value, alpha) : value) + ';' }
+      return prop + ': ' + (alpha !== null ? withAlpha(value, alpha) : value) + ';'
     }
     if (shade >= 400) {
       const value = fam.base
-      return { selector, body: prop + ': ' + (alpha !== null ? withAlpha(value, alpha) : value) + ';' }
+      return prop + ': ' + (alpha !== null ? withAlpha(value, alpha) : value) + ';'
     }
   }
 
   // 实心彩色底/渐变：暗色下保留原色（自带白字对比足够）
   if ((util === 'bg' || util === 'fill' || util === 'from' || util === 'via' || util === 'to') && shade !== null && shade >= 400) {
     if (alpha === null) return null
-    return { selector, body: prop + ': ' + withAlpha(fam.base, alpha) + ';' }
+    return prop + ': ' + withAlpha(fam.base, alpha) + ';'
   }
 
   const ratioTable = TINT_RATIO[util]
   if (!ratioTable || shade === null) return null
   const ratio = ratioTable[shade]
   if (ratio === undefined) return null
-  const mixed = mixHex(DARK_SURFACE, fam.base, ratio)
+  const mixed = mixHex(darkSurface, fam.base, ratio)
   const value = alpha !== null ? withAlpha(mixed, alpha) : mixed
-  return { selector, body: prop + ': ' + value + ';' }
+  return prop + ': ' + value + ';'
 }
 
-const rules = []
-const skipped = []
 const tokens = [...found.values()].sort((a, b) => a.raw.localeCompare(b.raw))
+
+// 蓝粉主题暗色：:root[data-theme="dark"]
+const darkRules = []
+const skipped = []
 for (const token of tokens) {
-  const rule = buildRule(token)
-  if (rule) rules.push(rule)
-  else skipped.push(token.raw + '  (' + token.util + ')')
+  const variants = parseVariants(token.variant)
+  if (!variants) { skipped.push(token.raw + '  (' + token.util + ', variant)'); continue }
+  const body = buildBody(token, FAMILY, DARK_SURFACE)
+  if (!body) { skipped.push(token.raw + '  (' + token.util + ')'); continue }
+  darkRules.push(selectorFor(':root[data-theme="dark"]', token, variants) + ' { ' + body + ' }')
 }
 
-const finalRules = rules.map((r) => {
-  const selector = r.selector.includes('divide-')
-    ? r.selector + ' > :not([hidden]) ~ :not([hidden])'
-    : r.selector
-  // 手动主题切换：暗色由 html[data-theme='dark'] 驱动（跟随系统时也由头部脚本提前解析为该属性）
-  return { selector: ':root[data-theme="dark"] ' + selector, body: r.body }
-})
+// 暖色主题浅色：把蓝/粉方案里改成 blue / slate / brand / clay 的工具类映射回暖色板
+const warmLightRules = []
+for (const token of tokens) {
+  const palette = WARM_LIGHT_PALETTES[token.family]
+  if (!palette || token.shade === null) continue
+  const variants = parseVariants(token.variant)
+  if (!variants) continue
+  const value = palette[token.shade]
+  if (!value) continue
+  const prop = PROP[token.util]
+  if (!prop) continue
+  const isGradientStop = token.util === 'from' || token.util === 'via' || token.util === 'to'
+  const resolved = token.alpha !== null ? withAlpha(value, token.alpha) : value
+  const body = prop + ': ' + (isGradientStop ? resolved + ' var(--tw-gradient-' + token.util + '-position)' : resolved) + ';'
+  warmLightRules.push(selectorFor(':root[data-palette="warm"]:not([data-theme="dark"])', token, variants) + ' { ' + body + ' }')
+}
 
-const cssBody = finalRules.map((r) => r.selector + ' { ' + r.body + ' }').join('\n')
-const css = cssBody
+// 暖色主题暗色：语义色/品牌色恢复旧暖色夜间的混色，中性色沿用 --foreground/--surface 令牌
+const warmDarkRules = []
+for (const token of tokens) {
+  if (token.family === 'white' || NEUTRAL.has(token.family)) continue
+  const variants = parseVariants(token.variant)
+  if (!variants) continue
+  let body = null
+  const palette = WARM_LIGHT_PALETTES[token.family]
+  const paletteValue = palette && token.family !== 'slate' && token.shade !== null ? palette[token.shade] : null
+  if (paletteValue && token.shade >= 400 && (token.util === 'from' || token.util === 'via' || token.util === 'to')) {
+    const resolved = token.alpha !== null ? withAlpha(paletteValue, token.alpha) : paletteValue
+    body = '--tw-gradient-' + token.util + ': ' + resolved + ' var(--tw-gradient-' + token.util + '-position);'
+  } else if (paletteValue && token.shade >= 400 && token.alpha === null && (token.util === 'bg' || token.util === 'fill')) {
+    const prop = PROP[token.util]
+    if (prop) body = prop + ': ' + paletteValue + ';'
+  }
+  if (!body) body = buildBody(token, WARM_FAMILY, WARM_DARK_SURFACE)
+  if (!body) continue
+  warmDarkRules.push(selectorFor(':root[data-palette="warm"][data-theme="dark"]', token, variants) + ' { ' + body + ' }')
+}
+
+const darkCss = darkRules.join('\n')
+const warmCss = [warmLightRules.join('\n'), warmDarkRules.join('\n')].filter(Boolean).join('\n\n')
 
 if (DRY) {
-  console.log('tokens: ' + tokens.length + ', rules: ' + finalRules.length + ', skipped: ' + skipped.length)
+  console.log('tokens: ' + tokens.length + ', dark rules: ' + darkRules.length + ', warm light: ' + warmLightRules.length + ', warm dark: ' + warmDarkRules.length + ', skipped: ' + skipped.length)
   console.log('--- skipped ---')
   console.log(skipped.join('\n'))
 } else {
   const file = readFileSync(TARGET, 'utf8')
   const start = '/* DARK-BRIDGE:START */'
-  const end = '/* DARK-BRIDGE:END */'
+  const darkEnd = '/* DARK-BRIDGE:END */'
+  const warmStart = '/* WARM-BRIDGE:START */'
+  const warmEnd = '/* WARM-BRIDGE:END */'
   const s = file.indexOf(start)
-  const e = file.indexOf(end)
-  if (s === -1 || e === -1) throw new Error('DARK-BRIDGE markers not found in app/globals.css')
-  const block = start + '\n' + css + '\n' + end
-  writeFileSync(TARGET, file.slice(0, s) + block + file.slice(e + end.length))
-  console.log('wrote ' + finalRules.length + ' rules (' + skipped.length + ' skipped) into app/globals.css')
+  const de = file.indexOf(darkEnd)
+  if (s === -1 || de === -1) throw new Error('DARK-BRIDGE markers not found in app/globals.css')
+  const ws = file.indexOf(warmStart)
+  const we = file.indexOf(warmEnd)
+  const tailStart = we !== -1 ? we + warmEnd.length : de + darkEnd.length
+  const replacement =
+    start + '\n' + darkCss + '\n' + darkEnd + '\n\n' +
+    warmStart + '\n' + warmCss + '\n' + warmEnd
+  writeFileSync(TARGET, file.slice(0, s) + replacement + file.slice(tailStart))
+  console.log('wrote dark ' + darkRules.length + ' + warm light ' + warmLightRules.length + ' + warm dark ' + warmDarkRules.length + ' rules (' + skipped.length + ' skipped) into app/globals.css')
 }
-
