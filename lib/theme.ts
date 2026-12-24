@@ -32,6 +32,12 @@ export const PALETTE_THEME_COLORS: Record<ColorPalette, Record<ResolvedTheme, st
 }
 export const THEME_COLORS: Record<ResolvedTheme, string> = PALETTE_THEME_COLORS[DEFAULT_COLOR_PALETTE]
 
+/** 浏览器标签页 / PWA 图标按配色主题取值 */
+export const PALETTE_ICON_PATHS: Record<ColorPalette, { svg: string; ico: string }> = {
+  'blue-pink': { svg: '/icon.svg?v=10', ico: '/favicon.ico?v=10' },
+  warm: { svg: '/icon-warm.svg?v=1', ico: '/favicon-warm.ico?v=1' },
+}
+
 export function isThemePreference(value: unknown): value is ThemePreference {
   return value === 'light' || value === 'dark' || value === 'system'
 }
@@ -77,5 +83,9 @@ export function buildThemeInitScript() {
   const key = JSON.stringify(THEME_STORAGE_KEY)
   const paletteKey = JSON.stringify(PALETTE_STORAGE_KEY)
   const query = JSON.stringify(SYSTEM_THEME_QUERY)
-  return `(function(){var dark=false,palette='blue-pink';try{var p=localStorage.getItem(${key});var system=window.matchMedia&&window.matchMedia(${query}).matches;dark=p==='light'?false:p==='dark'?true:Boolean(system)}catch(e){dark=Boolean(window.matchMedia&&window.matchMedia(${query}).matches)}try{var c=localStorage.getItem(${paletteKey});if(c==='warm'||c==='blue-pink')palette=c}catch(e){}document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.dataset.palette=palette})();`
+  const cool = JSON.stringify(PALETTE_ICON_PATHS['blue-pink'])
+  const warm = JSON.stringify(PALETTE_ICON_PATHS.warm)
+  const coolColors = JSON.stringify(PALETTE_THEME_COLORS['blue-pink'])
+  const warmColors = JSON.stringify(PALETTE_THEME_COLORS.warm)
+  return `(function(){var dark=false,palette='blue-pink';try{var p=localStorage.getItem(${key});var system=window.matchMedia&&window.matchMedia(${query}).matches;dark=p==='light'?false:p==='dark'?true:Boolean(system)}catch(e){dark=Boolean(window.matchMedia&&window.matchMedia(${query}).matches)}try{var c=localStorage.getItem(${paletteKey});if(c==='warm'||c==='blue-pink')palette=c}catch(e){}document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.dataset.palette=palette;var sync=function(){var paths=palette==='warm'?${warm}:${cool};var colors=palette==='warm'?${warmColors}:${coolColors};var links=document.querySelectorAll('link[rel="icon"]');for(var i=0;i<links.length;i++){var l=links[i];var h=(l.getAttribute('type')||'').indexOf('svg')>=0||(l.getAttribute('href')||'').indexOf('.svg')>=0?paths.svg:paths.ico;if(l.getAttribute('href')!==h)l.setAttribute('href',h)}var metas=document.querySelectorAll('meta[name="theme-color"]');for(var j=0;j<metas.length;j++){var m=metas[j];var c=dark?colors.dark:colors.light;if(m.getAttribute('content')!==c)m.setAttribute('content',c)}};sync();document.addEventListener('DOMContentLoaded',sync,{once:true})})();`
 }

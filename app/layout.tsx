@@ -22,10 +22,6 @@ const geistMono = localFont({
 });
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f0f9ff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b1220" },
-  ],
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -35,13 +31,6 @@ export const metadata: Metadata = {
   title: "Baby Feed - 婴儿科学喂养与成长记录",
   description: "记录婴儿喂养、睡眠与成长数据，帮助家庭更科学地了解宝宝的日常状态",
   manifest: "/manifest.json",
-  icons: {
-    icon: [
-      { url: "/icon.svg?v=10", type: "image/svg+xml" },
-      { url: "/favicon.ico?v=10", sizes: "any" },
-    ],
-    apple: "/apple-icon.png?v=10",
-  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
@@ -71,9 +60,14 @@ export default async function RootLayout({
   const session = await getServerSession()
 
   return (
-    <html lang="zh-CN" data-scroll-behavior="smooth">
+    <html lang="zh-CN" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <meta name="color-scheme" content="light dark" />
+        {/* theme-color 与 favicon 由脚本按明暗/配色更新属性；节点由 React 固定渲染，脚本绝不增删节点 */}
+        <meta name="theme-color" content="#f0f9ff" data-bf-theme-color suppressHydrationWarning />
+        <link rel="icon" type="image/svg+xml" href="/icon.svg?v=10" data-bf-icon="svg" suppressHydrationWarning />
+        <link rel="icon" sizes="any" href="/favicon.ico?v=10" data-bf-icon="ico" suppressHydrationWarning />
+        <link rel="apple-touch-icon" href="/apple-icon.png?v=10" />
         <script dangerouslySetInnerHTML={{ __html: buildThemeInitScript() }} />
       </head>
       <body

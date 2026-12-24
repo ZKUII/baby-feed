@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
   COLOR_PALETTES,
+  PALETTE_ICON_PATHS,
   PALETTE_STORAGE_KEY,
   PALETTE_THEME_COLORS,
   THEME_COLORS,
@@ -48,6 +49,8 @@ test('theme init script reads the persisted preference before first paint', () =
   assert.ok(script.includes('prefers-color-scheme: dark'))
   assert.match(script, /document\.documentElement\.dataset\.theme/)
   assert.match(script, /document\.documentElement\.dataset\.palette/)
+  assert.ok(script.includes('/favicon-warm.ico?v=1'))
+  assert.match(script, /link\[rel="icon"\]/)
 })
 
 test('color palette preference toggles between blue-pink and warm and persists', () => {
@@ -62,6 +65,8 @@ test('color palette preference toggles between blue-pink and warm and persists',
   assert.equal(themeColorFor('warm', 'light'), '#fffbf5')
   assert.equal(themeColorFor('warm', 'dark'), '#1a1512')
   assert.equal(PALETTE_THEME_COLORS.warm.dark, '#1a1512')
+  assert.equal(PALETTE_ICON_PATHS.warm.ico, '/favicon-warm.ico?v=1')
+  assert.equal(PALETTE_ICON_PATHS['blue-pink'].svg, '/icon.svg?v=10')
 })
 
 test('web theme CSS and bridge are driven by html[data-theme]', () => {
@@ -89,6 +94,9 @@ test('layout, global sync and settings are wired to the theme module', () => {
   const providers = readFileSync(new URL('../components/Providers.tsx', import.meta.url), 'utf8')
   assert.match(providers, /<ThemeSync \/>/)
 
+  const navbar = readFileSync(new URL('../components/Navbar.tsx', import.meta.url), 'utf8')
+  assert.doesNotMatch(navbar, /router\.prefetch|onTouchStart=\{|\.prefetch\(/)
+
   const settings = readFileSync(new URL('../components/Settings.tsx', import.meta.url), 'utf8')
   assert.match(settings, /useThemePreference\(\)/)
   assert.match(settings, /useColorPalette\(\)/)
@@ -104,6 +112,8 @@ test('layout, global sync and settings are wired to the theme module', () => {
   assert.match(client, /localStorage\.getItem\(THEME_STORAGE_KEY/)
   assert.match(client, /localStorage\.setItem\(PALETTE_STORAGE_KEY/)
   assert.match(client, /localStorage\.getItem\(PALETTE_STORAGE_KEY/)
+  assert.match(client, /syncFavicon\(palette\)/)
+  assert.match(client, /link\[rel="icon"\]/)
   assert.ok(THEME_COLORS.light && THEME_COLORS.dark)
   const layoutSource = readFileSync(new URL('../app/layout.tsx', import.meta.url), 'utf8')
   assert.match(layoutSource, /src="\/icon\.svg\?v=10"/)

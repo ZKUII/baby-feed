@@ -1,10 +1,10 @@
 'use client'
 
-import { useEffect, useCallback, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useSession, signOut } from 'next-auth/react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { usePathname, useRouter } from 'next/navigation'
+import { usePathname } from 'next/navigation'
 import {
   Home,
   Calendar,
@@ -30,42 +30,15 @@ export default function Navbar() {
   const { data: session, status } = useSession()
   const [isSigningOut, setIsSigningOut] = useState(false)
   const pathname = usePathname()
-  const router = useRouter()
   const { isOpen: isRecordComposerOpen, openComposer } = useRecordComposer()
   const isAuthPage = authRoutes.has(pathname)
   const shouldShowNavbar = status === 'authenticated' && !!session && !isAuthPage && !isSigningOut
-
-  const prefetchRoute = useCallback((href: string) => {
-    if (href === pathname) {
-      return
-    }
-
-    router.prefetch(href)
-  }, [pathname, router])
 
   useEffect(() => {
     if (status !== 'authenticated') {
       setIsSigningOut(false)
     }
   }, [status])
-
-  useEffect(() => {
-    if (!shouldShowNavbar) {
-      return
-    }
-
-    const warmRoutes = () => {
-      navItems.forEach((item) => {
-        prefetchRoute(item.href)
-      })
-    }
-
-    const timeoutId = window.setTimeout(warmRoutes, 150)
-
-    return () => {
-      window.clearTimeout(timeoutId)
-    }
-  }, [prefetchRoute, shouldShowNavbar])
 
   const handleSignOut = async () => {
     try {
@@ -121,9 +94,6 @@ export default function Navbar() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    onMouseEnter={() => prefetchRoute(item.href)}
-                    onFocus={() => prefetchRoute(item.href)}
-                    onTouchStart={() => prefetchRoute(item.href)}
                     className={`flex items-center space-x-1.5 px-3.5 py-2 rounded-xl transition ${
                       isActive
                         ? 'bg-brand-50 text-brand-600 font-semibold shadow-pressed'
@@ -182,9 +152,6 @@ export default function Navbar() {
                 href={item.href}
                 aria-label={item.label}
                 aria-current={isActive ? 'page' : undefined}
-                onMouseEnter={() => prefetchRoute(item.href)}
-                onFocus={() => prefetchRoute(item.href)}
-                onTouchStart={() => prefetchRoute(item.href)}
                 className={`mobile-touch-target flex min-h-[4.25rem] min-w-[4.5rem] flex-1 flex-col items-center justify-center rounded-2xl px-2 py-2 transition active:scale-95 ${
                   isActive
                     ? 'text-brand-600'

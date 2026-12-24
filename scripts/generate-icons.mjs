@@ -15,6 +15,7 @@
  * the SVG. The ICO container is packed by hand so no extra binary is required.
  */
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -127,6 +128,25 @@ async function main() {
   }
   await writeFile(resolve(ROOT, 'public/favicon.ico'), packIco(favicons))
   written.push('public/favicon.ico')
+
+  // 暖色主题的浏览器标签页图标（与蓝粉 favicon 同图案、暖色板）
+  const warmSourcePath = resolve(ROOT, 'public/icon-warm.svg')
+  if (existsSync(warmSourcePath)) {
+    const warmSource = await readFile(warmSourcePath, 'utf8')
+    const warmDefs = warmSource.match(/<defs>[\s\S]*?<\/defs>/)?.[0]
+    if (!warmDefs) throw new Error('public/icon-warm.svg is missing <defs>')
+    const warmMicro = buildSvg({
+      defs: warmDefs,
+      background: block(warmSource, 'BG'),
+      art: block(warmSource, 'MICRO'),
+    })
+    const warmFavicons = []
+    for (const size of FAVICON_SIZES) {
+      warmFavicons.push({ size, data: await render(warmMicro, size) })
+    }
+    await writeFile(resolve(ROOT, 'public/favicon-warm.ico'), packIco(warmFavicons))
+    written.push('public/favicon-warm.ico')
+  }
 
   console.log(`Generated ${written.length} files from public/icon.svg:`)
   for (const file of written) console.log(`  ${file}`)

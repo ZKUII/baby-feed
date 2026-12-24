@@ -5,6 +5,7 @@ import {
   DEFAULT_COLOR_PALETTE,
   DEFAULT_THEME_PREFERENCE,
   PALETTE_CHANGE_EVENT,
+  PALETTE_ICON_PATHS,
   PALETTE_STORAGE_KEY,
   SYSTEM_THEME_QUERY,
   THEME_CHANGE_EVENT,
@@ -52,26 +53,36 @@ export function resolveActiveTheme(preference: ThemePreference = readThemePrefer
   return resolveTheme(preference, getSystemPrefersDark())
 }
 
-/** 让浏览器/系统 UI（Safari 工具栏、iOS PWA 状态栏区域等）的 theme-color 与当前生效主题/配色一致 */
+/**
+ * 让浏览器/系统 UI（Safari 工具栏、iOS PWA 状态栏区域等）的 theme-color 与当前生效主题/配色一致。
+ * 只更新 layout 渲染的 meta[data-bf-theme-color] 属性，不增删节点，避免触发 React removeChild。
+ */
 function syncThemeColor(theme: ResolvedTheme, palette: ColorPalette = readColorPalette()) {
   if (typeof document === 'undefined') return
   const color = themeColorFor(palette, theme)
-  const metas = Array.from(document.head.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]'))
-  if (metas.length === 0) {
-    const meta = document.createElement('meta')
-    meta.name = 'theme-color'
-    meta.content = color
-    document.head.appendChild(meta)
-    return
+  const metas = Array.from(document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]'))
+  for (const meta of metas) {
+    if (meta.hasAttribute('media')) meta.removeAttribute('media')
+    if (meta.content !== color) meta.content = color
   }
-  metas.forEach((meta, index) => {
-    if (index === 0) {
-      meta.removeAttribute('media')
-      meta.content = color
-    } else {
-      meta.remove()
-    }
-  })
+}
+
+/**
+ * 让浏览器标签页图标随配色主题切换。
+ * 只更新 layout 中由 React 渲染的 link[rel="icon"] 的 href，绝不增删或替换节点，
+ * 否则会与 React 的 head 协调冲突并触发 removeChild 运行时错误。
+ */
+function syncFavicon(palette: ColorPalette = readColorPalette()) {
+  if (typeof document === 'undefined') return
+  const paths = PALETTE_ICON_PATHS[palette]
+  const links = Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="icon"]'))
+  for (const link of links) {
+    const isSvg = link.dataset.bfIcon === 'svg'
+      || (link.getAttribute('type') || '').includes('svg')
+      || (link.getAttribute('href') || '').includes('.svg')
+    const href = isSvg ? paths.svg : paths.ico
+    if (link.getAttribute('href') !== href) link.setAttribute('href', href)
+  }
 }
 
 export function applyThemePreference(preference: ThemePreference = readThemePreference()): ResolvedTheme {
@@ -88,6 +99,7 @@ export function applyColorPalette(palette: ColorPalette = readColorPalette()): C
     document.documentElement.dataset.palette = palette
   }
   syncThemeColor(resolveActiveTheme(), palette)
+  syncFavicon(palette)
   return palette
 }
 
@@ -98,6 +110,7 @@ export function applyAllThemeSettings() {
   document.documentElement.dataset.theme = resolved
   document.documentElement.dataset.palette = palette
   syncThemeColor(resolved, palette)
+  syncFavicon(palette)
 }
 
 export function subscribeTheme(onChange: () => void): () => void {
